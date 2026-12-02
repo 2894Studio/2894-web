@@ -172,7 +172,7 @@ function ScrollOpening({ items }: { items: SphereItem[] }) {
             </span>
           </h2>
           <div className="relative mt-6 min-h-0 flex-1 sm:mt-2 lg:px-[var(--gutter)]">
-            <ProjectBrowser items={items} controlled cardsRef={cards} sizeClass="w-[min(92vw,66svh)]" />
+            <ProjectBrowser items={items} controlled cardsRef={cards} sizeClass="w-[min(96vw,74svh)]" />
           </div>
         </div>
 

@@ -1,6 +1,7 @@
 import { cacheLife, cacheTag } from "next/cache";
 import { stock } from "@/content/stock";
 import { driveReady, fetchCatalog, type Catalog, type CatalogFile, type CatalogProject } from "@/lib/drive";
+import { signDriveId } from "@/lib/driveSign";
 import { bodyFromHtml, folderInfo, mediaKind, parseFields, pickCover } from "@/lib/ficha";
 
 // Proyectos del estudio. Se leen de Google Drive a través del Apps Script (una carpeta por proyecto, ver docs/drive-cms.md);
@@ -64,7 +65,8 @@ function toMedia(f: CatalogFile, alt: string): Media | null {
   const kind = mediaKind(f.mimeType);
   if (!kind) return null;
   const img = `${IMG_BASE}/d/${f.id}=w2400`; // la foto, o el fotograma si es un vídeo
-  const src = kind === "image" ? img : `/api/drive/${f.id}/${version(f)}`;
+  const sig = signDriveId(f.id);
+  const src = kind === "image" ? img : `/api/drive/${f.id}/${version(f)}${sig ? `?s=${sig}` : ""}`;
   return { kind, src, id: f.id, mime: f.mimeType, poster: kind === "video" ? img.replace(/=w\d+$/, "=w1200") : undefined, alt };
 }
 

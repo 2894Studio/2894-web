@@ -151,7 +151,7 @@ export function ProjectSphere({
     const zs = projects.map(() => 0); // profundidad actual de cada tarjeta (-1 detrás … 1 delante)
 
     const resize = () => {
-      s.R = Math.min(el.clientWidth * 0.4, 420);
+      s.R = Math.min(el.clientWidth * 0.4, 600);
     };
     resize();
     const ro = new ResizeObserver(resize);
@@ -186,7 +186,7 @@ export function ProjectSphere({
         // Tarjetas pequeñas (referencia: gionatannese.com): dejan aire al título y a la reseña.
         // Fotos en vertical (4:5); proyectos de vídeo en horizontal (16:9), con una superficie parecida.
         const landscape = Boolean(projects[i].video);
-        const w = s.R * (landscape ? 0.74 : 0.48); // fichas grandes: el trabajo se ve bien
+        const w = s.R * (landscape ? 0.98 : 0.64); // fichas grandes: el trabajo tiene que impactar
         const h = landscape ? (w * 9) / 16 : w * 1.25;
         c.style.width = `${w}px`;
         c.style.height = `${h}px`;

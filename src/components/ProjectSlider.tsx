@@ -49,7 +49,7 @@ export function ProjectSlider({ items, mediaRef, fill = false }: { items: Sphere
           if (e.key === "ArrowLeft") { e.preventDefault(); go(current - 1); }
         }}
         data-lenis-prevent
-        className={`flex snap-x snap-mandatory gap-5 overflow-x-auto px-[10vw] pb-4 [scrollbar-width:none] ${fill ? "min-h-0 flex-1 overflow-y-auto" : ""} focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-cobalt [&::-webkit-scrollbar]:hidden`}
+        className={`flex snap-x snap-mandatory gap-5 overflow-x-auto px-[6vw] pb-4 [scrollbar-width:none] ${fill ? "min-h-0 flex-1 overflow-y-auto" : ""} focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-cobalt [&::-webkit-scrollbar]:hidden`}
       >
         {items.map((p, i) => {
           const link = p.links[0];
@@ -59,11 +59,11 @@ export function ProjectSlider({ items, mediaRef, fill = false }: { items: Sphere
               ref={(n) => { slides.current[i] = n; }}
               aria-roledescription="diapositiva"
               aria-label={`${i + 1} de ${items.length}`}
-              className="w-[80vw] shrink-0 snap-center"
+              className="w-[88vw] shrink-0 snap-center"
             >
               <div
                 ref={(n) => { if (mediaRef) mediaRef.current[i] = n; }}
-                className={`relative overflow-hidden rounded-2xl bg-ink/5 ${fill ? "aspect-video" : "aspect-[16/10]"}`}
+                className={`relative overflow-hidden rounded-2xl bg-ink/5 aspect-[16/10]`}
               >
                 <CardMedia item={p} index={i} active={i === current} />
               </div>
@@ -92,7 +92,7 @@ export function ProjectSlider({ items, mediaRef, fill = false }: { items: Sphere
       </ul>
 
       {/* Contador y flechas (zonas táctiles de 44 px) */}
-      <div className={`mt-1 flex shrink-0 items-center justify-between px-[10vw] ${fill ? "mb-[calc(5.25rem+env(safe-area-inset-bottom,0px))]" : ""}`}>
+      <div className={`mt-1 flex shrink-0 items-center justify-between px-[6vw] ${fill ? "mb-[calc(5.25rem+env(safe-area-inset-bottom,0px))]" : ""}`}>
         <p aria-live="polite" className="text-sm tabular-nums text-ink/70">
           {current + 1} / {items.length}
         </p>

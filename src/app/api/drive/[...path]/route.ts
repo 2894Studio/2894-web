@@ -1,4 +1,5 @@
 import { driveReady, fetchDriveFile, fetchDriveImage } from "@/lib/drive";
+import { verifyDriveId } from "@/lib/driveSign";
 import { findPublishedMedia } from "@/lib/projects";
 
 // Sirve las fotos y vídeos de los proyectos publicados desde Drive.
@@ -16,7 +17,10 @@ export async function GET(req: Request, { params }: { params: Promise<{ path: st
   const extra = rest.includes("poster") ? "poster" : undefined;
   const w = Number(rest.find((r) => /^w\d+$/.test(r))?.slice(1)) || 0; // ancho pedido (cargador de imágenes)
   if (!driveReady() || !id || !/^[\w-]{10,}$/.test(id)) return notFound();
-  const media = await findPublishedMedia(id);
+  // Con firma válida (la pone la propia web al generar la página) no hace falta consultar el catálogo de Drive,
+  // que tardaba 10-20 s. Sin firma, se comprueba que el archivo esté publicado, como siempre.
+  const signed = verifyDriveId(id, new URL(req.url).searchParams.get("s"));
+  const media = signed ? { kind: "video" as const, mime: "video/mp4" } : await findPublishedMedia(id);
   if (!media) return notFound();
 
   if (media.kind === "image" || extra === "poster") {
