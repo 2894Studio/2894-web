@@ -80,7 +80,12 @@ function readProject(p: CatalogProject) {
   if (!coverFile) return null; // sin imágenes ni vídeos no se publica
   const media = [coverFile, ...own.filter((m) => m !== coverFile)].map((m) => toMedia(m.f, title)).filter((m): m is Media => !!m);
   const carousel = [...p.carousel].sort(byName).map((f) => toMedia(f, title)).filter((m): m is Media => !!m);
-  const videoFile = own.find((m) => m.kind === "video" && /^v[ií]deo\b/i.test(m.name)) ?? own.find((m) => m.kind === "video");
+  // Vídeo completo (el que se abre al hacer clic): el llamado "video…"; si no, cualquier vídeo que no sea la portada
+  // (la portada puede ser la versión ligera); si no, la propia portada.
+  const videoFile =
+    own.find((m) => m.kind === "video" && /^v[ií]deo\b/i.test(m.name)) ??
+    own.find((m) => m.kind === "video" && m !== coverFile) ??
+    own.find((m) => m.kind === "video");
   const video = videoFile ? (toMedia(videoFile.f, title) ?? undefined) : undefined;
 
   const entry: ProjectEntry = {

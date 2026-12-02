@@ -152,9 +152,11 @@ export type MediaFile = { id: string; name: string; kind: "image" | "video" };
 export const mediaKind = (mime: string): "image" | "video" | null =>
   mime.startsWith("image/") ? "image" : mime.startsWith("video/") ? "video" : null;
 
-// Portada: el archivo llamado "portada" (cualquier extensión); si no hay, la primera imagen; si no, el primer vídeo.
+// Portada: una versión ligera ("portada ligera.mp4", ~1 MB, para que las tarjetas carguen al instante) si existe; si no,
+// el archivo llamado "portada" (cualquier extensión); si no hay, la primera imagen; si no, el primer vídeo.
 export function pickCover<T extends MediaFile>(files: T[]): T | null {
   return (
+    files.find((f) => f.kind === "video" && /^portada[\s._-]*ligera/i.test(f.name.trim())) ??
     files.find((f) => /^(portada|cover)( ?\(\d+\))?(\.[a-z0-9]+)?$/i.test(f.name.trim())) ?? // también "portada (1).mp4"
     files.find((f) => f.kind === "image") ??
     files.find((f) => f.kind === "video") ??
