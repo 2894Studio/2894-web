@@ -1,0 +1,7 @@
+# Despliegue en Netlify (alternativa a Vercel). Netlify detecta Next.js solo; esto fija la versión de Node y el comando.
+# Variables necesarias en Netlify (Site configuration → Environment variables): DRIVE_SCRIPT_URL, DRIVE_SCRIPT_KEY, REVALIDATE_SECRET.
+[build]
+  command = "npm run build"
+
+[build.environment]
+  NODE_VERSION = "22"
