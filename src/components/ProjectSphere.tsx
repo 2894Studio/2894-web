@@ -82,7 +82,9 @@ export function CardMedia({ item, active, index = 0 }: { item: Project; active: 
           src={`${item.video}#t=${VIDEO_START}`}
           muted
           playsInline
-          preload="auto"
+          // Sin descargar nada hasta que la esfera está a la vista: la página no pide vídeos que nadie ve (cada descarga
+          // pasa por la función de Vercel y cuenta como Fast Origin Transfer).
+          preload={active ? "auto" : "none"}
           aria-hidden
           onLoadStart={() => setLoading(true)}
           onWaiting={() => setLoading(true)}
