@@ -6,6 +6,7 @@ import { gsap } from "@/lib/gsap";
 import { getLenis } from "@/lib/lenis";
 import { track } from "@/lib/track";
 import { BUST_ASPECT, HalftoneBust, type HalftoneHandle } from "@/components/HalftoneBust";
+import { GlassKey } from "@/components/GlassKey";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 import { legal, partners, studio } from "@/content/site";
 
@@ -175,10 +176,9 @@ export function Footer() {
               <p className="text-sm opacity-90">Correo</p>
               <p className="text-[clamp(1.25rem,2.6vw,1.75rem)] font-medium">{studio.email}</p>
             </div>
-            <a href={mailHref} onClick={() => track("contacto", { canal: "correo" })} className="spring inline-flex min-h-12 shrink-0 items-center gap-2 rounded-full bg-cloud px-6 text-base font-medium text-cobalt hover:bg-ink hover:text-cloud focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cloud">
-              <MailIcon />
+            <GlassKey href={mailHref} icon={<MailIcon />} onClick={() => track("contacto", { canal: "correo" })}>
               Enviar correo
-            </a>
+            </GlassKey>
           </li>
           <li data-reveal className="flex flex-col items-start gap-y-3 border-t border-current/25 pt-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-x-6">
             <div>
@@ -189,10 +189,9 @@ export function Footer() {
                 </a>
               </p>
             </div>
-            <a href={whatsappHref} target="_blank" rel="noreferrer" onClick={() => track("contacto", { canal: "whatsapp" })} className="spring inline-flex min-h-12 shrink-0 items-center gap-2 rounded-full bg-cloud px-6 text-base font-medium text-cobalt hover:bg-ink hover:text-cloud focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cloud">
-              <WhatsAppIcon />
+            <GlassKey href={whatsappHref} external icon={<WhatsAppIcon />} onClick={() => track("contacto", { canal: "whatsapp" })}>
               WhatsApp
-            </a>
+            </GlassKey>
           </li>
         </ul>
 

@@ -251,3 +251,105 @@ html.lenis, html.lenis body { height: auto; }
   /* Hasta que la escena coloca el vídeo en su hueco, no se enseña a pantalla completa (evita el salto al cargar). */
   [data-reel-stage]:not([data-ready]) [data-reel-header] { visibility: hidden; }
 }
+
+/* ── Tecla de cristal (GlassKey): botones de contacto del cierre ───────────────────────────────────────── */
+@property --gkey-a {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.gkey {
+  --rx: 0deg;
+  --ry: 0deg;
+  --lx: 50%;
+  position: relative;
+  display: inline-flex;
+  min-height: 3.5rem;
+  flex-shrink: 0;
+  isolation: isolate;
+  color: #fff;
+  font-weight: 500;
+  text-decoration: none;
+  transform: perspective(500px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+.gkey-base {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 1.15rem;
+  background:
+    radial-gradient(120% 90% at var(--lx) 0%, rgb(255 255 255 / 0.32), transparent 55%),
+    linear-gradient(180deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.04) 60%, rgb(0 0 40 / 0.25));
+  backdrop-filter: blur(8px);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.7),
+    inset 0 -10px 18px -10px rgb(0 0 60 / 0.55),
+    0 14px 26px -12px rgb(0 10 90 / 0.75),
+    0 2px 0 rgb(255 255 255 / 0.12);
+  transition: box-shadow 0.25s ease;
+}
+/* Franjas de luz de colores (naranja, magenta, azul, blanco) que se desvían en el borde del cristal. */
+.gkey-base::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(from var(--gkey-a), #ff9a3c, #ff3cac, #3c7bff, #fff, #ff9a3c);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0.9;
+}
+.gkey-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.4rem 0.4rem 0.6rem;
+  padding: 0.55rem 1.4rem;
+  border-radius: 0.85rem;
+  background: linear-gradient(180deg, rgb(8 24 120 / 0.55), rgb(0 10 70 / 0.35));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.35),
+    inset 0 0 0 1px rgb(255 255 255 / 0.18),
+    0 5px 0 -1px rgb(255 255 255 / 0.18),
+    0 7px 10px -4px rgb(0 0 40 / 0.5);
+  text-shadow: 0 0 12px rgb(255 255 255 / 0.55);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+}
+.gkey:hover .gkey-top {
+  transform: translateY(2px);
+}
+.gkey:hover .gkey-base::before {
+  animation: gkey-spin 3.5s linear infinite;
+}
+.gkey:active .gkey-top,
+.gkey:focus-visible:active .gkey-top {
+  transform: translateY(5px);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.35),
+    inset 0 0 0 1px rgb(255 255 255 / 0.18),
+    0 0 0 -1px rgb(255 255 255 / 0.18),
+    0 1px 3px -1px rgb(0 0 40 / 0.5);
+}
+.gkey:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 5px;
+  border-radius: 1.15rem;
+}
+@keyframes gkey-spin {
+  to {
+    --gkey-a: 360deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gkey,
+  .gkey-top {
+    transition: none;
+  }
+  .gkey:hover .gkey-base::before {
+    animation: none;
+  }
+}
