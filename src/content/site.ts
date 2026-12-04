@@ -13,7 +13,7 @@ export const studio = {
   phone: "+34 622 016 300",
   whatsapp: "34622016300", // número en formato internacional para wa.me
   whatsappText: "Hola 2894_, me gustaría hablar sobre un proyecto.",
-  email: "operations2894@gmail.com",
+  email: "hey@2894studio.com",
 };
 
 // Datos legales (aviso legal, privacidad, cookies). TODO: los aporta el estudio; mientras, se ve "[pendiente]".
