@@ -35,7 +35,7 @@ export default function Privacidad() {
 
       <h2>Quién más puede verlos</h2>
       <p>
-        No cedemos tus datos a terceros salvo obligación legal. Usamos proveedores que los tratan por cuenta nuestra: Vercel (alojamiento de la web), Google (correo y almacenamiento de las imágenes y vídeos de la web) y WhatsApp/Meta si nos escribes por esa vía. Algunos están en Estados Unidos y se acogen al Marco de Privacidad de Datos UE-EE. UU. o a cláusulas contractuales tipo de la Comisión Europea.
+        No cedemos tus datos a terceros salvo obligación legal. Usamos proveedores que los tratan por cuenta nuestra: Vercel (alojamiento de la web), Google (correo, almacenamiento de las imágenes y vídeos de la web y YouTube, solo si abres un vídeo incrustado) y WhatsApp/Meta si nos escribes por esa vía. Algunos están en Estados Unidos y se acogen al Marco de Privacidad de Datos UE-EE. UU. o a cláusulas contractuales tipo de la Comisión Europea.
       </p>
 
       <h2>Tus derechos</h2>

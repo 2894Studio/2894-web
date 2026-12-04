@@ -19,6 +19,9 @@ export default function Cookies() {
       <p>
         Además, para mostrar el contenido, el navegador descarga imágenes y vídeos desde los servidores de Google y la web se sirve desde Vercel. Son peticiones técnicas necesarias y no se usan para identificarte.
       </p>
+      <p>
+        Algunos proyectos incluyen un vídeo de YouTube. No se carga al entrar en la web: solo cuando lo abres tú, y lo hace desde youtube-nocookie.com (modo de privacidad ampliada de YouTube). Al abrirlo, YouTube (Google) puede recibir tu dirección IP y almacenar datos en tu navegador según su propia política.
+      </p>
 
       <h2>Si esto cambia</h2>
       <p>

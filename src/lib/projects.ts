@@ -18,6 +18,7 @@ export type ProjectEntry = {
   link?: string; // botón "Ir a la web"
   designSystem?: string; // botón "Ver sistema de diseño"
   video?: Media; // vídeo principal del proyecto (archivo "video.*" o el primero que haya)
+  youtube?: string; // vídeo completo en YouTube (se carga solo al pulsar): ahorra el tráfico de Vercel
   openVideo: boolean; // al pulsarlo en la esfera se abre el vídeo a pantalla completa
   cover: Media;
   media: Media[]; // todas las fotos y vídeos del proyecto, en orden (la portada primero)
@@ -98,7 +99,9 @@ function readProject(p: CatalogProject) {
     link: fields.link,
     designSystem: fields.designSystem,
     video,
-    openVideo: !!(fields.openVideo && video),
+    youtube: fields.youtube,
+    // Con enlace de YouTube, pulsar el proyecto abre ese vídeo sin necesidad de la línea "Al hacer clic".
+    openVideo: !!((fields.openVideo && video) || fields.youtube),
     cover: media[0],
     media,
     carousel,
@@ -192,7 +195,7 @@ export type SphereItem = {
   video?: string; // vídeo que se reproduce al pasar el ratón (proyectos de vídeo)
   review: string;
   links: { label: string; href: string }[]; // botones de la reseña (web, sistema de diseño)
-  clickVideo?: { src: string; poster?: string }; // vídeo que se abre a pantalla completa al pulsar el proyecto
+  clickVideo?: { src?: string; youtube?: string; poster?: string }; // vídeo que se abre a pantalla completa al pulsar el proyecto
 };
 export const toSphere = (p: ProjectEntry): SphereItem => {
   const images = p.media.filter((m) => m.kind === "image").map((m) => m.src);
@@ -211,6 +214,6 @@ export const toSphere = (p: ProjectEntry): SphereItem => {
       ...(p.link ? [{ label: "Ir a la web", href: p.link }] : []),
       ...(p.designSystem ? [{ label: "Ver sistema de diseño", href: p.designSystem }] : []),
     ],
-    clickVideo: p.openVideo && p.video ? { src: p.video.src, poster: p.video.poster } : undefined,
+    clickVideo: p.youtube && p.openVideo ? { youtube: p.youtube, poster: p.video?.poster ?? p.cover.poster } : p.openVideo && p.video ? { src: p.video.src, poster: p.video.poster } : undefined,
   };
 };

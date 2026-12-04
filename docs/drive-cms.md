@@ -30,12 +30,15 @@ Cliente: DPROMA
 Año: 2025
 Resumen: Una o dos frases. Es la reseña que aparece al seleccionar el proyecto en la esfera.
 Enlace: https://… (opcional)
+YouTube: https://youtu.be/XXXXXXXXXXX (opcional)
 ---
 A partir de esta línea, el texto del proyecto. Se respetan los títulos, la negrita, la cursiva,
 las listas y los enlaces del documento.
 ```
 
 Todos los campos son opcionales; sin Ficha, el título es el nombre de la carpeta.
+
+**YouTube:** si la Ficha lleva una línea `YouTube:` con el enlace del vídeo (vale `youtu.be/…`, `watch?v=…`, `/embed/…` o `/shorts/…`; mejor «No listado»), al pulsar el proyecto se abre ese vídeo incrustado (youtube-nocookie.com). Solo se carga al pulsar, así que no pesa en la página ni gasta transferencia de Vercel. Sin esa línea se usa el `video.mp4` de la carpeta si la Ficha dice `Al hacer clic: vídeo`.
 
 ## 2. Ver los cambios en la web
 

@@ -21,6 +21,7 @@ export type Fields = {
   link?: string;
   designSystem?: string;
   openVideo?: boolean;
+  youtube?: string; // identificador del vídeo de YouTube (11 caracteres)
 };
 
 const KEYS: Record<string, keyof Fields> = {
@@ -31,9 +32,27 @@ const KEYS: Record<string, keyof Fields> = {
   resumen: "summary", resena: "summary", summary: "summary",
   enlace: "link", link: "link", url: "link", web: "link",
   "sistema de diseno": "designSystem", "design system": "designSystem",
+  youtube: "youtube", "video youtube": "youtube", "vídeo youtube": "youtube",
   "al hacer clic": "openVideo", "al hacer click": "openVideo", "al pulsar": "openVideo",
 };
 const norm = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
+// Identificador de un vídeo de YouTube a partir de su enlace (youtu.be/ID, watch?v=ID, embed/ID, shorts/ID, live/ID)
+// o del propio identificador. Devuelve null si no parece uno.
+export function youtubeId(input: string): string | null {
+  const v = input.trim();
+  if (/^[\w-]{11}$/.test(v)) return v;
+  try {
+    const u = new URL(v);
+    const host = u.hostname.replace(/^www\.|^m\./, "");
+    let id: string | null = null;
+    if (host === "youtu.be") id = u.pathname.split("/")[1] ?? null;
+    else if (/^(youtube\.com|youtube-nocookie\.com)$/.test(host)) id = u.searchParams.get("v") ?? u.pathname.match(/^\/(?:embed|shorts|live|v)\/([\w-]{11})/)?.[1] ?? null;
+    return id && /^[\w-]{11}$/.test(id) ? id : null;
+  } catch {
+    return null;
+  }
+}
+
 // Texto de plantilla de la Ficha sin rellenar ("(sustituir) …"): no se publica.
 const isPlaceholder = (text: string) => /\(\s*sustituir\s*\)/i.test(text);
 const isSep = (line: string) => /^\s*[-—–_]{3,}\s*$/.test(line);
@@ -53,6 +72,9 @@ export function parseFields(plain: string): Fields {
       if (y > 1900 && y < 3000) out.year = y;
     } else if (key === "link" || key === "designSystem") {
       if (/^https?:\/\//i.test(val)) out[key] = val;
+    } else if (key === "youtube") {
+      const id = youtubeId(val);
+      if (id) out.youtube = id;
     } else if (key === "openVideo") {
       out.openVideo = /^v[ií]deo/i.test(val);
     } else out[key] = val;

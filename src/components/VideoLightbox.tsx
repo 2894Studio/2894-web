@@ -5,7 +5,7 @@ import { getLenis } from "@/lib/lenis";
 
 // Vídeo de un proyecto a pantalla completa, con sonido y controles (se abre al pulsar un proyecto de vídeo).
 // <dialog> nativo: atrapa el foco, se cierra con Esc y devuelve el foco a la tarjeta al cerrar.
-export function VideoLightbox({ video, title, onClose }: { video: { src: string; poster?: string } | null; title: string; onClose: () => void }) {
+export function VideoLightbox({ video, title, onClose }: { video: { src?: string; youtube?: string; poster?: string } | null; title: string; onClose: () => void }) {
   const dlg = useRef<HTMLDialogElement>(null);
   const [loading, setLoading] = useState(true);
 
@@ -31,6 +31,18 @@ export function VideoLightbox({ video, title, onClose }: { video: { src: string;
     >
       {video && (
         <div className="relative flex h-full w-full items-center justify-center p-[clamp(1rem,4vw,3rem)]" onClick={(e) => e.target === e.currentTarget && onClose()}>
+          {video.youtube ? (
+            // YouTube: youtube-nocookie.com y solo se carga al abrir (al cerrar, el iframe desaparece y el vídeo se para).
+            <iframe
+              key={video.youtube}
+              title={`Vídeo: ${title}`}
+              src={`https://www.youtube-nocookie.com/embed/${video.youtube}?autoplay=1&rel=0&modestbranding=1&playsinline=1`}
+              allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+              allowFullScreen
+              referrerPolicy="strict-origin-when-cross-origin"
+              className="aspect-video w-full max-w-[min(100%,calc((100dvh-6rem)*16/9))] rounded-2xl bg-ink shadow-2xl"
+            />
+          ) : (
           <video
             key={video.src}
             src={video.src}
@@ -44,7 +56,8 @@ export function VideoLightbox({ video, title, onClose }: { video: { src: string;
             onPlaying={() => setLoading(false)}
             className="max-h-full max-w-full rounded-2xl bg-ink shadow-2xl"
           />
-          {loading && <span role="status" aria-label="Cargando vídeo" className="loadbar" />}
+          )}
+          {loading && !video.youtube && <span role="status" aria-label="Cargando vídeo" className="loadbar" />}
           <button
             type="button"
             onClick={onClose}
