@@ -13,7 +13,7 @@ export default function Privacidad() {
 
       <h2>Qué datos tratamos</h2>
       <p>
-        Esta web no tiene formularios ni crea cuentas de usuario. Solo tratamos los datos que nos envías al escribirnos por correo o por WhatsApp: tu nombre, tus datos de contacto, la empresa y lo que nos cuentes sobre tu proyecto.
+        Esta web no crea cuentas de usuario. Solo tratamos los datos que nos envías al escribirnos por el formulario de contacto, por correo o por WhatsApp: tu nombre, tus datos de contacto, la empresa y lo que nos cuentes sobre tu proyecto. Si usas el formulario, te enviamos además un correo automático de confirmación.
       </p>
       <p>
         Al visitar la web, el proveedor de alojamiento (Vercel) registra de forma técnica la dirección IP y el navegador para servir las páginas y protegerlas frente a ataques. No usamos esos datos para identificarte ni para hacer perfiles.
@@ -35,7 +35,7 @@ export default function Privacidad() {
 
       <h2>Quién más puede verlos</h2>
       <p>
-        No cedemos tus datos a terceros salvo obligación legal. Usamos proveedores que los tratan por cuenta nuestra: Vercel (alojamiento de la web), Google (correo, almacenamiento de las imágenes y vídeos de la web y YouTube, solo si abres un vídeo incrustado) y WhatsApp/Meta si nos escribes por esa vía. Algunos están en Estados Unidos y se acogen al Marco de Privacidad de Datos UE-EE. UU. o a cláusulas contractuales tipo de la Comisión Europea.
+        No cedemos tus datos a terceros salvo obligación legal. Usamos proveedores que los tratan por cuenta nuestra: Vercel (alojamiento de la web), Resend (envío de los correos del formulario de contacto: tu nombre, correo y mensaje pasan por sus servidores solo para entregarse), Google (correo, almacenamiento de las imágenes y vídeos de la web y YouTube, solo si abres un vídeo incrustado) y WhatsApp/Meta si nos escribes por esa vía. Algunos están en Estados Unidos y se acogen al Marco de Privacidad de Datos UE-EE. UU. o a cláusulas contractuales tipo de la Comisión Europea.
       </p>
 
       <h2>Tus derechos</h2>

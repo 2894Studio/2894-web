@@ -6,6 +6,7 @@ import { gsap } from "@/lib/gsap";
 import { getLenis } from "@/lib/lenis";
 import { track } from "@/lib/track";
 import { BUST_ASPECT, HalftoneBust, type HalftoneHandle } from "@/components/HalftoneBust";
+import { ContactForm } from "@/components/ContactForm";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 import { legal, partners, studio } from "@/content/site";
 
@@ -36,7 +37,6 @@ const MailIcon = () => (
 );
 
 const whatsappHref = `https://wa.me/${studio.whatsapp}?text=${encodeURIComponent(studio.whatsappText)}`;
-const mailHref = `mailto:${studio.email}?subject=${encodeURIComponent("Proyecto con 2894_")}`;
 
 // Cierre: el fondo pasa de blanco a azul de forma gradual (igual al bajar que al subir) y después aparece el contacto.
 // Primero el contacto (correo y teléfono, con acción directa); la navegación queda al final.
@@ -46,6 +46,7 @@ export function Footer() {
   const stage = useRef<HTMLDivElement>(null);
   const burst = useRef<HalftoneHandle | null>(null);
   const router = useRouter();
+  const [form, setForm] = useState(false);
   const fadeOut = useRef<HTMLDivElement>(null);
   const leaving = useRef(false);
   // Tooltip del busto: una etiqueta que sigue al cursor (solo con ratón) mientras se pasa por encima.
@@ -169,16 +170,23 @@ export function Footer() {
         </h2>
 
         {/* Lo importante primero: correo y teléfono, cada uno con su acción directa */}
-        <ul className="pointer-events-none relative z-10 mt-8 grid max-w-3xl gap-3 [&_a]:pointer-events-auto">
+        <ul className="pointer-events-none relative z-10 mt-8 grid max-w-3xl gap-3 [&_a]:pointer-events-auto [&_button]:pointer-events-auto">
           <li data-reveal className="flex flex-col items-start gap-y-3 border-t border-current/25 pt-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-x-6">
             <div>
               <p className="text-sm opacity-90">Correo</p>
               <p className="text-[clamp(1.25rem,2.6vw,1.75rem)] font-medium">{studio.email}</p>
             </div>
-            <a href={mailHref} onClick={() => track("contacto", { canal: "correo" })} className="spring inline-flex min-h-12 shrink-0 items-center gap-2 rounded-full bg-cloud px-6 text-base font-medium text-cobalt hover:bg-ink hover:text-cloud focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cloud">
+            <button
+              type="button"
+              onClick={() => {
+                track("contacto", { canal: "formulario_abrir" });
+                setForm(true);
+              }}
+              className="spring inline-flex min-h-12 shrink-0 items-center gap-2 rounded-full bg-cloud px-6 text-base font-medium text-cobalt hover:bg-ink hover:text-cloud focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cloud"
+            >
               <MailIcon />
-              Enviar correo
-            </a>
+              Escríbenos
+            </button>
           </li>
           <li data-reveal className="flex flex-col items-start gap-y-3 border-t border-current/25 pt-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-x-6">
             <div>
@@ -244,6 +252,7 @@ export function Footer() {
           <p className="py-3 opacity-80">© 2026 2894_ Studio</p>
         </div>
       </div>
+      <ContactForm open={form} onClose={() => setForm(false)} />
     </footer>
   );
 }
