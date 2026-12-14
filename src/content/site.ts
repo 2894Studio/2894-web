@@ -40,24 +40,23 @@ export const nav = [
   { label: "Contacto", href: "#contacto" },
 ];
 
-// Fuente de los textos: LinkedIn de 2894_ (Grow: resumen del apartado "más allá de la eficiencia"; validar con el cliente).
-// Servicios repartidos por fase (propuesta, pendiente de validar con el estudio):
-// Discover = entender y decidir · Apply = construir con IA · Grow = que el equipo y la organización lo sostengan.
+// Áreas de servicio (borrador de textos pendiente de validar con el estudio). Cada una tiene su pantalla en el recorrido:
+// Consultoría = entender y decidir (escáner) · Contenido = construir con IA (fotos de proyectos) · Formación = que el equipo lo sostenga (cielo con nubes).
 export const services = [
   {
-    key: "Discover",
-    text: "Research, trend analysis y asesoría para descubrir cómo hacer de la IA un diferenciador estratégico de tu equipo de diseño.",
-    items: ["Trend analysis", "Problem Framing", "Foresight", "IA Maturity Assessment"],
+    key: "Consultoría",
+    text: "Research, análisis de tendencias y asesoría para descubrir cómo hacer de la IA un diferenciador estratégico de tu equipo de diseño.",
+    items: ["IA Maturity Assessment", "Problem Framing", "Trend analysis", "Foresight", "AI Roadmap", "Políticas de IA"],
   },
   {
-    key: "Apply",
-    text: "Vibe coding, diseño y content con IA: de la idea a contenido o a prototipos en un entorno de prototipado en el que tu equipo puede probar y desplegar más rápido.",
-    items: ["Diseño con IA", "Rapid prototyping", "Design System con IA", "IA Content"],
+    key: "Contenido",
+    text: "Diseño y contenido con IA: de la idea a prototipos, imágenes o vídeo, en un entorno en el que tu equipo puede probar y desplegar más rápido.",
+    items: ["Diseño con IA", "Rapid prototyping", "Design System con IA", "IA Content", "Vídeo con IA"],
   },
   {
-    key: "Grow",
-    text: "Equipos que crecen con la IA: desarrollo de proyectos, formación y acompañamiento.",
-    items: ["Formación en IA", "Workshops", "AI Roadmap", "Políticas de IA", "Consultoría"],
+    key: "Formación",
+    text: "Equipos que crecen con la IA: formación a medida, workshops y acompañamiento para que lo aprendido se quede en el día a día.",
+    items: ["Formación en IA", "Workshops", "Acompañamiento"],
   },
 ];
 

@@ -10,7 +10,7 @@ import { useReducedMotion } from "@/lib/useReducedMotion";
 import { services } from "@/content/site";
 
 const LAST = services.length - 1;
-// Fondo de cada palabra: Discover = escáner sobre tinta; Apply = cielo claro; Grow = cielo azul con nubes.
+// Fondo de cada palabra: Consultoría = escáner sobre claro; Contenido = cielo claro con fotos; Formación = cielo azul con nubes.
 const BG = [
   [247, 248, 250],
   [219, 232, 251],
@@ -18,7 +18,7 @@ const BG = [
 ];
 const DARK = [false, false, true];
 
-// Posición de las imágenes alrededor de "Apply" (en % del panel) y su parallax propio. Ordenadas para que,
+// Posición de las imágenes alrededor de "Contenido" (en % del panel) y su parallax propio. Ordenadas para que,
 // con pocos proyectos, las primeras queden repartidas (esquinas opuestas primero).
 const SLOTS = [
   { l: "6%", t: "12%", w: "clamp(7rem,15vw,15rem)", d: 1.4 },
@@ -36,14 +36,14 @@ const smooth = (a: number, b: number, x: number) => {
   return t * t * (3 - 2 * t);
 };
 
-// Cielos para el panel de Grow (degradado de arriba abajo; el blanco del texto mantiene contraste en los tres).
+// Cielos para el panel de Formación (degradado de arriba abajo; el blanco del texto mantiene contraste en los tres).
 const SKIES = [
   { key: "magritte", label: "Magritte", css: "linear-gradient(180deg,#2a5aa8 0%,#3a6dbd 60%,#5a8cd0 100%)" },
   { key: "atardecer", label: "Atardecer", css: "linear-gradient(180deg,#24305e 0%,#7a4f8a 55%,#c9736a 100%)" },
   { key: "noche", label: "Noche", css: "linear-gradient(180deg,#05081a 0%,#101d4a 60%,#1f3270 100%)" },
 ];
 
-// Discover. Apply. Grow. como recorrido horizontal: el scroll vertical pasa de una palabra a otra y cambia el mundo de fondo.
+// Consultoría. Contenido. Formación. como recorrido horizontal: el scroll vertical pasa de una palabra a otra y cambia el mundo de fondo.
 export function Services({ images }: { images: ApplyImage[] }) {
   const applyImages = images.slice(0, SLOTS.length); // una foto de cada proyecto real (portada)
   const reduced = useReducedMotion();
@@ -62,8 +62,8 @@ export function Services({ images }: { images: ApplyImage[] }) {
   const skyControls = useRef<SkyControls>({ ...SKY_DEFAULTS });
   const [ctrl, setCtrl] = useState<SkyControls>({ ...SKY_DEFAULTS });
   const [skyKey, setSkyKey] = useState(SKIES[0].key);
-  // Abierto por defecto al llegar a Grow en escritorio; en móvil (menos de 640 px) plegado, para dejar el espacio al cielo.
-  // El panel solo se pinta al llegar a Grow (nunca en el HTML inicial), así que leer la pantalla aquí no desajusta la hidratación.
+  // Abierto por defecto al llegar a Formación en escritorio; en móvil (menos de 640 px) plegado, para dejar el espacio al cielo.
+  // El panel solo se pinta al llegar a Formación (nunca en el HTML inicial), así que leer la pantalla aquí no desajusta la hidratación.
   const [panelOpen, setPanelOpen] = useState(() => typeof window === "undefined" || !window.matchMedia("(max-width: 639px)").matches);
   const pinST = useRef<ScrollTrigger | null>(null);
   const setControl = (k: keyof SkyControls, v: number) => {
@@ -74,7 +74,7 @@ export function Services({ images }: { images: ApplyImage[] }) {
   const goTo = (i: number) => {
     const st = pinST.current;
     if (!st) return;
-    // El recorrido ocupa el principio del tramo fijado (el final es la parada en Grow): se mide igual que en el efecto.
+    // El recorrido ocupa el principio del tramo fijado (el final es la parada en Formación): se mide igual que en el efecto.
     const mv = Math.max(1, (track.current ? track.current.scrollWidth - window.innerWidth : 0) * 1.3);
     const y = st.start + (mv * i) / LAST;
     const lenis = getLenis();
@@ -93,7 +93,7 @@ export function Services({ images }: { images: ApplyImage[] }) {
   useEffect(() => {
     if (reduced || !section.current || !track.current) return;
     const dist = () => (track.current ? track.current.scrollWidth - window.innerWidth : 0);
-    // Recorrido horizontal (Discover → Grow) y parada corta con Grow ya fijo antes de pasar al cierre.
+    // Recorrido horizontal (Consultoría → Formación) y parada corta con Formación ya fijo antes de pasar al cierre.
     const move = () => Math.max(1, dist() * 1.3);
     const hold = () => window.innerHeight * 0.6;
     const stretch = () => (move() + hold()) / move(); // el recorrido ocupa el principio del tramo fijado; el resto es la parada
@@ -107,7 +107,7 @@ export function Services({ images }: { images: ApplyImage[] }) {
       if (skyLayer.current) skyLayer.current.style.opacity = skyOn;
       if (cloudLayer.current) cloudLayer.current.style.opacity = skyOn;
       setSky(x > 1.2);
-      // Apply: cada imagen entra creciendo desde su centro (con un leve rebote) y sale encogiéndose al pasar a Grow.
+      // Contenido: cada imagen entra creciendo desde su centro (con un leve rebote) y sale encogiéndose al pasar a Formación.
       shots.current.forEach((el, k) => {
         if (!el) return;
         const t = smooth(0.45 + k * 0.08, 0.7 + k * 0.08, x) * (1 - smooth(1.3, 1.55, x));
@@ -122,7 +122,7 @@ export function Services({ images }: { images: ApplyImage[] }) {
       const tween = gsap.to(track.current, {
         x: () => -dist(),
         ease: (t: number) => Math.min(1, t * stretch()),
-        // Las nubes viven dentro del recorrido (grupo aislado sin el cielo): así el texto de Grow, en modo
+        // Las nubes viven dentro del recorrido (grupo aislado sin el cielo): así el texto de Formación, en modo
         // diferencia, solo se invierte donde hay nube. Se contrarrestan para que parezcan fijas.
         onUpdate() {
           if (cloudLayer.current) cloudLayer.current.style.transform = `translate3d(${-Number(gsap.getProperty(track.current, "x"))}px,0,0)`;
@@ -156,7 +156,7 @@ export function Services({ images }: { images: ApplyImage[] }) {
   return (
     <section ref={section} id="servicios" aria-labelledby="servicios-h" className="relative overflow-hidden">
       <h2 id="servicios-h" className="sr-only">
-        Discover. Apply. Grow.
+        Consultoría. Contenido. Formación.
       </h2>
 
       {!reduced && (
@@ -166,13 +166,13 @@ export function Services({ images }: { images: ApplyImage[] }) {
               <GridScan lightMode linesColor="#86a9ec" scanColor="#0a46ff" cells={8} depth={3} scanDuration={2.4} scanDelay={1.6} clickEffect="ping" dpr={1.5} />
             )}
           </div>
-          {/* Cielo de Grow (Magritte): azul profundo arriba, más claro abajo, sin llegar al blanco. */}
+          {/* Cielo de Formación (Magritte): azul profundo arriba, más claro abajo, sin llegar al blanco. */}
           <div ref={skyLayer} className="absolute inset-0 transition-[background] duration-700" style={{ opacity: 0, background: SKIES.find((k) => k.key === skyKey)?.css }} />
         </div>
       )}
 
       {!reduced && (
-        <nav ref={ruler} aria-label="Discover, Apply, Grow" className={`absolute inset-x-[var(--gutter)] top-8 z-30 transition-[color,opacity] duration-700 ${dark ? "text-cloud" : "text-ink"}`} style={{ opacity: 0, pointerEvents: "none" }}>
+        <nav ref={ruler} aria-label="Consultoría, Contenido, Formación" className={`absolute inset-x-[var(--gutter)] top-8 z-30 transition-[color,opacity] duration-700 ${dark ? "text-cloud" : "text-ink"}`} style={{ opacity: 0, pointerEvents: "none" }}>
           <div className={`relative h-0.5 ${dark ? "bg-cloud/25" : "bg-ink/20"}`}>
             <div ref={fill} style={{ transform: "scaleX(0)" }} className={`absolute inset-0 origin-left ${brand ? "bg-cloud" : dark ? "bg-sky" : "bg-cobalt"}`} />
           </div>
@@ -192,7 +192,7 @@ export function Services({ images }: { images: ApplyImage[] }) {
         </nav>
       )}
 
-      {/* Grow: panel para jugar con el cielo, como en un laboratorio. */}
+      {/* Formación: panel para jugar con el cielo, como en un laboratorio. */}
       {!reduced && active === LAST && (
         <div className="absolute bottom-[calc(88px+env(safe-area-inset-bottom,0px))] left-[var(--gutter)] right-[var(--gutter)] z-20 text-ink sm:bottom-[calc(96px+env(safe-area-inset-bottom,0px))] sm:left-auto sm:w-[300px]">
           <button
@@ -250,7 +250,7 @@ export function Services({ images }: { images: ApplyImage[] }) {
         {services.map((s, i) => {
           const on = reduced || i === active;
           const isDark = DARK[i];
-          // Grow: texto blanco en modo diferencia dentro del grupo de las nubes → blanco sobre el cielo, invertido donde pasa una nube.
+          // Formación: texto blanco en modo diferencia dentro del grupo de las nubes → blanco sobre el cielo, invertido donde pasa una nube.
           const blend = i === LAST && !reduced ? "text-cloud mix-blend-difference" : "";
           return (
             <div
@@ -272,8 +272,9 @@ export function Services({ images }: { images: ApplyImage[] }) {
                     <Image src={img.src} alt="" fill sizes="15vw" className="object-cover" />
                   </div>
                 ))}
-              {/* Margen interno en la máscara para que ninguna letra (p. ej. la Y) quede cortada. */}
-              <h3 aria-label={s.key} className={`relative flex overflow-hidden ${blend} px-[0.04em] pb-[0.14em] pt-[0.08em] text-[clamp(4rem,18vw,20rem)] font-light uppercase leading-none tracking-[-0.05em]`}>
+              {/* El tamaño se ajusta a la longitud de la palabra para que quepa siempre en el ancho (Consultoría es más larga que Contenido o Formación). */}
+              {/* Margen interno en la máscara para que ninguna letra quede cortada (p. ej. las tildes de Í y Ó, que sobresalen por arriba). */}
+              <h3 aria-label={s.key} style={{ fontSize: `clamp(2.6rem, ${Math.min(18, 84 / (s.key.length * 0.6)).toFixed(2)}vw, 20rem)` }} className={`relative flex overflow-hidden ${blend} px-[0.04em] pb-[0.14em] pt-[0.08em] font-light uppercase leading-none tracking-[-0.05em]`}>
                 {s.key.split("").map((ch, j) => (
                   <span
                     key={j}

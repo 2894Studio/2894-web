@@ -1,25 +1,25 @@
 // Validación y plantillas del formulario de contacto (sin dependencias). Lo usa /api/contact.
 
-export const TOPIC_KEYS = ["formacion", "consultoria", "proyecto", "otro"] as const;
+export const TOPIC_KEYS = ["consultoria", "contenido", "formacion", "otro"] as const;
 export type Topic = (typeof TOPIC_KEYS)[number];
 export type ContactInput = { name: string; email: string; message: string; topic: Topic };
 
 // Por tipo de consulta: etiqueta, qué le contamos a la persona y borrador de respuesta para el estudio.
 export const TOPICS: Record<Topic, { label: string; next: string; draft: string }> = {
-  formacion: {
-    label: "Formación",
-    next: "Para preparar una propuesta nos ayuda saber: cuántas personas serían, su nivel actual con IA y diseño, y las fechas que barajáis. Si ya lo tienes a mano, respóndenos a este correo.",
-    draft: "Gracias por tu interés en la formación. Para preparar una propuesta, ¿me cuentas cuántas personas serían, qué nivel tienen ahora y qué fechas barajáis? Si prefieres, lo vemos en una llamada de 20 minutos.",
-  },
   consultoria: {
     label: "Consultoría",
     next: "Para entender el reto nos ayuda saber: qué quieres resolver, qué equipos intervienen y qué has probado hasta ahora. Si ya lo tienes a mano, respóndenos a este correo.",
     draft: "Gracias por escribirnos. Para entender bien el reto, ¿me cuentas qué quieres resolver, qué equipos intervienen y qué habéis probado hasta ahora? Si prefieres, lo vemos en una llamada de 20 minutos.",
   },
-  proyecto: {
-    label: "Proyecto",
-    next: "Para valorar el proyecto nos ayuda saber: el objetivo, el plazo aproximado y si ya tienes referencias o materiales. Si ya lo tienes a mano, respóndenos a este correo.",
-    draft: "Gracias por contarnos tu proyecto. Para valorarlo, ¿me indicas el objetivo, el plazo aproximado y si tienes referencias o materiales? Si prefieres, lo vemos en una llamada de 20 minutos.",
+  contenido: {
+    label: "Contenido",
+    next: "Para valorarlo nos ayuda saber: qué quieres crear (diseño, prototipo, imágenes o vídeo), para qué uso y en qué plazo, y si ya tienes referencias o materiales. Si ya lo tienes a mano, respóndenos a este correo.",
+    draft: "Gracias por contarnos lo que quieres crear. Para valorarlo, ¿me indicas qué tipo de contenido necesitas (diseño, prototipo, imágenes o vídeo), el uso que tendrá y el plazo? Si tienes referencias o materiales, mejor. Si prefieres, lo vemos en una llamada de 20 minutos.",
+  },
+  formacion: {
+    label: "Formación",
+    next: "Para preparar una propuesta nos ayuda saber: cuántas personas serían, su nivel actual con IA y diseño, y las fechas que barajáis. Si ya lo tienes a mano, respóndenos a este correo.",
+    draft: "Gracias por tu interés en la formación. Para preparar una propuesta, ¿me cuentas cuántas personas serían, qué nivel tienen ahora y qué fechas barajáis? Si prefieres, lo vemos en una llamada de 20 minutos.",
   },
   otro: {
     label: "Otra consulta",
@@ -43,7 +43,7 @@ export function parseContact(body: unknown): { ok: true; data: ContactInput } | 
   if (email.length > 200 || !EMAIL.test(email)) return { ok: false, error: "Revisa tu correo: no parece válido." };
   if (message.length < 10) return { ok: false, error: "Cuéntanos un poco más (mínimo 10 caracteres)." };
   if (message.length > 4000) return { ok: false, error: "El mensaje es demasiado largo (máximo 4000 caracteres)." };
-  const topic = TOPIC_KEYS.find((k) => k === b.topic) ?? "otro"; // un valor desconocido o ausente cae en "otro"
+  const topic = TOPIC_KEYS.find((k) => k === (b.topic === "proyecto" ? "contenido" : b.topic)) ?? "otro"; // "proyecto" = valor antiguo de páginas en caché // un valor desconocido o ausente cae en "otro"
   if (b.consent !== true) return { ok: false, error: "Acepta la política de privacidad para enviar el mensaje." };
   return { ok: true, data: { name, email, message, topic } };
 }

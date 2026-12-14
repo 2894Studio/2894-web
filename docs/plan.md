@@ -1,7 +1,7 @@
 # Plan: Web de 2894_ Studio (nuevo repo + preview en Vercel)
 
 ## Context
-2894_ necesita una web de alto impacto (y **responsive**) para comercializar el estudio: IA, tecnología, creatividad. HOME según brief: Showreel interactivo → navbar central que aparece al hacer scroll (Proyectos, Servicios, Nosotros, Contacto) → galería interactiva de proyectos → Servicios "Discover. Apply. Grow." → carrusel Clients (ING, MOA, NATEEVO, INDITEX, DPROMA) → footer. La captura de referencia muestra el layout de casos/clients: 4 columnas, logo, párrafo, pill oscuro "VIEW CASE STUDY / VIEW WORK", fondo gris claro.
+2894_ necesita una web de alto impacto (y **responsive**) para comercializar el estudio: IA, tecnología, creatividad. HOME según brief: Showreel interactivo → navbar central que aparece al hacer scroll (Proyectos, Servicios, Nosotros, Contacto) → galería interactiva de proyectos → Servicios "Consultoría. Contenido. Formación." (antes Discover. Apply. Grow.) → carrusel Clients (ING, MOA, NATEEVO, INDITEX, DPROMA) → footer. La captura de referencia muestra el layout de casos/clients: 4 columnas, logo, párrafo, pill oscuro "VIEW CASE STUDY / VIEW WORK", fondo gris claro.
 El repo actual (`Investigaci-n-DPROMA-`) es de research DPROMA: **no se toca**; el proyecto vive en un repo nuevo.
 
 ## Información del estudio (ya aportada, fuente: LinkedIn)
@@ -31,12 +31,12 @@ El repo actual (`Investigaci-n-DPROMA-`) es de research DPROMA: **no se toca**; 
 ## Fases
 **Fase 0 – Bootstrap**: (1) pedirte showreel MP4, referencias Notion, logos y proyectos; (2) crear repo + rama, README y `docs/plan.md`; (3) `create-next-app`, `shadcn init`, taste-skill, SplitText; (4) tokens A-Z; (5) proyecto Vercel en team `2894` conectado al repo y primer preview.
 **Fase 1 – Fundamentos**: layout responsive, DM Sans, escala, botón pill (referencia captura), Lenis+GSAP, contenido en `content/*.ts` separado de la UI (textos LinkedIn incluidos).
-**Fase 2 – HOME (un preview por sección)**: Hero+Showreel (SplitText en la propuesta de valor) → Navbar central tras scroll → Galería de proyectos interactiva → Servicios Discover/Apply/Grow (Grow: contenido por definir) → Clients carrusel + tarjetas (confirmar permiso para logos/nombrar a DPROMA) → Footer/contacto (Resend o Supabase, a decidir).
+**Fase 2 – HOME (un preview por sección)**: Hero+Showreel (SplitText en la propuesta de valor) → Navbar central tras scroll → Galería de proyectos interactiva → Servicios Consultoría/Contenido/Formación → Clients carrusel + tarjetas (confirmar permiso para logos/nombrar a DPROMA) → Footer/contacto (Resend o Supabase, a decidir).
 **Fase 3 – Páginas internas**: Proyectos/case study, Servicios, Nosotros (valores Transparencia y Simplicidad), Contacto.
 **Fase 4 – Calidad**: auditoría impeccable + WCAG, Lighthouse (LCP vídeo), SEO/OG, analítica, dominio.
 
 ## Contenido y placeholders (decidido)
-- **Lorem ipsum** en todo texto sin fuente (descripciones de proyectos, casos de clientes, Grow, equipo, footer legal, etc.). Textos reales solo donde hay fuente: LinkedIn y brief.
+- **Lorem ipsum** en todo texto sin fuente (descripciones de proyectos, casos de clientes, equipo, footer legal, etc.). Textos reales solo donde hay fuente: LinkedIn y brief.
 - **Imágenes de stock** (Unsplash/Pexels, licencia libre) para los 6–10 proyectos; logos de clientes como wordmarks de texto temporales hasta recibir SVG.
 - Todo el contenido placeholder vive en `content/*.ts` con marca `// TODO: reemplazar`, para sustituirlo sin tocar UI.
 - Showreel: placeholder (vídeo stock/poster) hasta recibir el MP4.
@@ -44,7 +44,7 @@ El repo actual (`Investigaci-n-DPROMA-`) es de research DPROMA: **no se toca**; 
 ## Lo único que te solicitaré antes de empezar (tú lo pasas)
 1. Showreel MP4 (o enlace de descarga directa).
 2. Referencias visuales y comerciales de Notion (capturas o enlaces).
-Opcional más adelante: logos SVG reales, contenido de "Grow", dominio e idiomas.
+Opcional más adelante: logos SVG reales, dominio e idiomas.
 
 ## Verificación
 - `npm run build`, `lint`, `tsc --noEmit` antes de cada push.
