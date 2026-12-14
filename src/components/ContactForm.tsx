@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { getLenis } from "@/lib/lenis";
 import { track } from "@/lib/track";
 import { studio } from "@/content/site";
+import { TOPICS, TOPIC_KEYS } from "@/lib/contact";
 
 // Formulario de contacto en un cuadro (<dialog> nativo: atrapa el foco, se cierra con Esc y devuelve el foco al botón).
 // Envía a /api/contact (Resend). Si el envío no está disponible o falla, siempre queda el enlace de correo y WhatsApp.
@@ -44,6 +45,7 @@ export function ContactForm({ open, onClose }: { open: boolean; onClose: () => v
         body: JSON.stringify({
           name: f.get("name"),
           email: f.get("email"),
+          topic: f.get("topic"),
           message: f.get("message"),
           consent: f.get("consent") === "on",
           website: f.get("website"), // campo trampa para bots
@@ -106,6 +108,16 @@ export function ContactForm({ open, onClose }: { open: boolean; onClose: () => v
               <label className="block text-sm font-medium">
                 Correo
                 <input id="contact-email" name="email" type="email" required maxLength={200} autoComplete="email" inputMode="email" className={field} />
+              </label>
+              <label className="block text-sm font-medium">
+                ¿Sobre qué quieres hablar?
+                <select id="contact-topic" name="topic" defaultValue="otro" className={field}>
+                  {TOPIC_KEYS.map((k) => (
+                    <option key={k} value={k}>
+                      {TOPICS[k].label}
+                    </option>
+                  ))}
+                </select>
               </label>
               <label className="block text-sm font-medium">
                 Mensaje
