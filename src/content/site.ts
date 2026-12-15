@@ -14,6 +14,8 @@ export const studio = {
   whatsapp: "34622016300", // número en formato internacional para wa.me
   whatsappText: "Hola 2894_, me gustaría hablar sobre un proyecto.",
   email: "hey@2894studio.com",
+  linkedin: "https://es.linkedin.com/company/2894-studio",
+  linkedinLabel: "2894-studio",
 };
 
 // Datos legales (aviso legal, privacidad, cookies). TODO: los aporta el estudio; mientras, se ve "[pendiente]".

@@ -29,6 +29,12 @@ const WhatsAppIcon = () => (
   </svg>
 );
 
+const LinkedInIcon = () => (
+  <svg aria-hidden viewBox="0 0 24 24" className="size-5" fill="currentColor">
+    <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05a3.75 3.75 0 0 1 3.37-1.85c3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14ZM7.12 20.45H3.56V9h3.56v11.45Z" />
+  </svg>
+);
+
 const MailIcon = () => (
   <svg aria-hidden viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
     <rect x="3" y="5" width="18" height="14" rx="2" />
@@ -36,10 +42,11 @@ const MailIcon = () => (
   </svg>
 );
 
+const linkedinHref = studio.linkedin;
 const whatsappHref = `https://wa.me/${studio.whatsapp}?text=${encodeURIComponent(studio.whatsappText)}`;
 
 // Cierre: el fondo pasa de blanco a azul de forma gradual (igual al bajar que al subir) y después aparece el contacto.
-// Primero el contacto (correo y teléfono, con acción directa); la navegación queda al final.
+// Primero el contacto (teléfono, LinkedIn y correo, con acción directa); la navegación queda al final.
 export function Footer() {
   const reduced = useReducedMotion();
   const root = useRef<HTMLDivElement>(null);
@@ -169,8 +176,36 @@ export function Footer() {
           </span>
         </h2>
 
-        {/* Lo importante primero: correo y teléfono, cada uno con su acción directa */}
+        {/* Lo importante primero: teléfono, LinkedIn y correo, cada uno con su acción directa */}
         <ul className="pointer-events-none relative z-10 mt-8 grid max-w-3xl gap-3 [&_a]:pointer-events-auto [&_button]:pointer-events-auto">
+          <li data-reveal className="flex flex-col items-start gap-y-3 border-t border-current/25 pt-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-x-6">
+            <div>
+              <p className="text-sm opacity-90">Teléfono</p>
+              <p className="text-[clamp(1.25rem,2.6vw,1.75rem)] font-medium">
+                <a href={`tel:${studio.phone.replace(/\s/g, "")}`} onClick={() => track("contacto", { canal: "telefono" })} className="inline-flex min-h-11 items-center underline decoration-1 underline-offset-[6px] hover:text-sky">
+                  {studio.phone}
+                </a>
+              </p>
+            </div>
+            <a href={whatsappHref} target="_blank" rel="noreferrer" onClick={() => track("contacto", { canal: "whatsapp" })} className="spring inline-flex min-h-12 shrink-0 items-center gap-2 rounded-full bg-cloud px-6 text-base font-medium text-cobalt hover:bg-ink hover:text-cloud focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cloud">
+              <WhatsAppIcon />
+              WhatsApp
+            </a>
+          </li>
+          <li data-reveal className="flex flex-col items-start gap-y-3 border-t border-current/25 pt-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-x-6">
+            <div>
+              <p className="text-sm opacity-90">LinkedIn</p>
+              <p className="text-[clamp(1.25rem,2.6vw,1.75rem)] font-medium">
+                <a href={linkedinHref} target="_blank" rel="noreferrer" aria-label="2894_ Studio en LinkedIn (se abre en una pestaña nueva)" onClick={() => track("contacto", { canal: "linkedin" })} className="inline-flex min-h-11 items-center underline decoration-1 underline-offset-[6px] hover:text-sky">
+                  {studio.linkedinLabel}
+                </a>
+              </p>
+            </div>
+            <a href={linkedinHref} target="_blank" rel="noreferrer" aria-label="Ver 2894_ Studio en LinkedIn (se abre en una pestaña nueva)" onClick={() => track("contacto", { canal: "linkedin" })} className="spring inline-flex min-h-12 shrink-0 items-center gap-2 rounded-full bg-cloud px-6 text-base font-medium text-cobalt hover:bg-ink hover:text-cloud focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cloud">
+              <LinkedInIcon />
+              Ver en LinkedIn
+            </a>
+          </li>
           <li data-reveal className="flex flex-col items-start gap-y-3 border-t border-current/25 pt-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-x-6">
             <div>
               <p className="text-sm opacity-90">Correo</p>
@@ -187,20 +222,6 @@ export function Footer() {
               <MailIcon />
               Escríbenos
             </button>
-          </li>
-          <li data-reveal className="flex flex-col items-start gap-y-3 border-t border-current/25 pt-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-x-6">
-            <div>
-              <p className="text-sm opacity-90">Teléfono</p>
-              <p className="text-[clamp(1.25rem,2.6vw,1.75rem)] font-medium">
-                <a href={`tel:${studio.phone.replace(/\s/g, "")}`} onClick={() => track("contacto", { canal: "telefono" })} className="inline-flex min-h-11 items-center underline decoration-1 underline-offset-[6px] hover:text-sky">
-                  {studio.phone}
-                </a>
-              </p>
-            </div>
-            <a href={whatsappHref} target="_blank" rel="noreferrer" onClick={() => track("contacto", { canal: "whatsapp" })} className="spring inline-flex min-h-12 shrink-0 items-center gap-2 rounded-full bg-cloud px-6 text-base font-medium text-cobalt hover:bg-ink hover:text-cloud focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cloud">
-              <WhatsAppIcon />
-              WhatsApp
-            </a>
           </li>
         </ul>
 
