@@ -80,3 +80,9 @@ export const reel = {
   poster: "/showreel/poster.jpg",
 };
 
+
+// Contenido: foto de cada proyecto en la sección "Contenido" cuando se quiere una distinta a la portada de Drive.
+// Clave = nombre del proyecto en minúsculas o su slug. No afecta a la esfera ni al resto de usos.
+export const contentImageOverrides: Record<string, string> = {
+  dproma: "/contenido/lampara.jpg",
+};
