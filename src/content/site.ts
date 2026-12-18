@@ -43,12 +43,12 @@ export const nav = [
 ];
 
 // Áreas de servicio (borrador de textos pendiente de validar con el estudio). Cada una tiene su pantalla en el recorrido:
-// Consultoría = entender y decidir (escáner) · Contenido = construir con IA (fotos de proyectos) · Formación = que el equipo lo sostenga (cielo con nubes).
+// Consultoría = entender, conceptualizar y decidir qué construir (escáner) · Contenido = construir con IA (fotos de proyectos) · Formación = que el equipo lo sostenga (cielo con nubes).
 export const services = [
   {
     key: "Consultoría",
-    text: "Research, análisis de tendencias y asesoría para descubrir cómo hacer de la IA un diferenciador estratégico de tu equipo de diseño.",
-    items: ["IA Maturity Assessment", "Problem Framing", "Trend analysis", "Foresight", "AI Roadmap", "Políticas de IA"],
+    text: "Del análisis de tendencias al concepto y al prototipo: diseño estratégico y desarrollo de producto digital para que tu equipo decida qué construir y cómo.",
+    items: ["IA Maturity Assessment", "Trend analysis", "Diseño estratégico", "Conceptualización", "Product discovery", "Prototipado", "Estrategia de producto digital", "Roadmap de producto"],
   },
   {
     key: "Contenido",
