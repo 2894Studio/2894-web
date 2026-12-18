@@ -48,7 +48,7 @@ export const services = [
   {
     key: "Consultoría",
     text: "Del análisis de tendencias al concepto y al prototipo: diseño estratégico y desarrollo de producto digital para que tu equipo decida qué construir y cómo.",
-    items: ["IA Maturity Assessment", "Trend analysis", "Diseño estratégico", "Conceptualización", "Product discovery", "Prototipado", "Estrategia de producto digital", "Roadmap de producto"],
+    items: ["IA Maturity Assessment", "Trend analysis", "Diseño estratégico", "Conceptualización", "Product discovery", "Prototipado", "Estrategia de producto digital"],
   },
   {
     key: "Contenido",
