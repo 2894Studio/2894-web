@@ -187,13 +187,13 @@ const sky = $("#sky"), bg = sky.getContext("2d");
 let W, H, field = [];
 const wake = $("#wake"), wk = wake.getContext("2d");
 let sparks = [], repaired = false, lastSpark = null;
-/* estela: chispas azules a lo largo del recorrido; en consultoría funciona una vez reparada */
+/* estela de la página de consultoría: funciona una vez reparada */
 function spark(x,y) {
-  if (reduced || (!$("#consultoria").hidden && !repaired)) { lastSpark = null; return; }
+  if (reduced || $("#consultoria").hidden || !repaired) { lastSpark = null; return; }   // la principal conserva solo su estela original
   const from = lastSpark || [x,y], d = Math.hypot(x-from[0], y-from[1]), n = Math.min(14, Math.ceil(d/6));
   for (let i=1;i<=n;i++) {
     const t = i/n;
-    sparks.push({x:from[0]+(x-from[0])*t+(rnd()-.5)*10, y:from[1]+(y-from[1])*t+(rnd()-.5)*10, r:1+rnd()*rnd()*2.4, vx:(rnd()-.5)*14, vy:6+rnd()*18, a:0, life:.7+rnd()*.7, c:rnd()<.5?"#94CCF4":"#F2FAFF"});
+    sparks.push({x:from[0]+(x-from[0])*t+(rnd()-.5)*10, y:from[1]+(y-from[1])*t+(rnd()-.5)*10, r:.6+rnd()*rnd()*2.2, vx:(rnd()-.5)*14, vy:6+rnd()*18, a:0, life:.7+rnd()*.7, c:rnd()<.5?"#94CCF4":"#F2FAFF"});
   }
   if (sparks.length > 320) sparks.splice(0, sparks.length-320);
   lastSpark = [x,y];
@@ -204,7 +204,7 @@ function drawWake(dt) {
   for (const p of sparks) {
     const k = 1 - p.a/p.life, x = p.x+p.vx*p.a, y = p.y+p.vy*p.a;
     wk.fillStyle = p.c;
-    wk.globalAlpha = .22*k; wk.beginPath(); wk.arc(x,y,p.r*3.2,0,6.2832); wk.fill();
+    wk.globalAlpha = .16*k; wk.beginPath(); wk.arc(x,y,p.r*3.2,0,6.2832); wk.fill();
     wk.globalAlpha = .85*k; wk.beginPath(); wk.arc(x,y,p.r*(.5+.5*k),0,6.2832); wk.fill();
   }
 }
@@ -634,6 +634,7 @@ function route() {
   if (c) { skipBuild = true; finish(); }
   else if (wasService) { hideAgents(); scheduleVisit(2.5); }
   $("#inicio").hidden = c; $("#consultoria").hidden = !c;
+  sparks = []; lastSpark = null;
   $("#comet").hidden = c;
   scrollTo(0,0);
   if (c) buildService();
