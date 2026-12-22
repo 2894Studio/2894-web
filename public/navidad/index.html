@@ -59,7 +59,7 @@ html,body{background:#000308;color:var(--cloud);font-family:var(--sans);font-wei
 .chips{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:34px;max-width:620px}
 .chips li{font-size:13px;letter-spacing:.04em;white-space:nowrap;padding:8px 14px;border-radius:6px;color:#dbe7fa;border:1px solid rgba(148,204,244,.28);background:rgba(125,183,255,.07);opacity:0;transition:border-color .3s,box-shadow .3s}
 .chips li.on{opacity:1}
-.chips li{animation:asegura .3s 8s forwards}
+.chips li{animation:asegura .3s 14s forwards}
 @keyframes asegura{to{opacity:1}}
 .chips li:hover{border-color:rgba(148,204,244,.75);box-shadow:0 0 14px rgba(148,204,244,.25)}
 /* en pantallas anchas los chips rodean el texto */
@@ -81,11 +81,22 @@ html,body{background:#000308;color:var(--cloud);font-family:var(--sans);font-wei
 #grid line.h{stroke-dasharray:5 5}
 .fly{position:absolute;left:0;top:0;will-change:transform}
 .fly.chip{font-size:12px;letter-spacing:.04em;white-space:nowrap;padding:7px 12px;border-radius:6px;color:#dbe7fa;border:1px solid rgba(148,204,244,.6);background:#0b1526;transition:opacity .4s,scale .4s}
+#wake{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.logo2{position:absolute;top:28px;left:50%;translate:-50% 0;font:700 15px "DM Sans",sans-serif;letter-spacing:-.01em;opacity:0;animation:asegura .3s 14s forwards}
+.logo2.on{opacity:1}
+.repair{margin-top:22px;width:232px;text-align:left;padding:10px 14px 12px;border-radius:8px;border:1px dashed rgba(125,183,255,.45);background:rgba(125,183,255,.05)}
+.repair .t{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#7DB7FF}
+.repair .s{font-size:12px;color:#c9d8ee;margin:5px 0 8px}
+.repair .bar{height:3px;border-radius:2px;background:rgba(125,183,255,.18);overflow:hidden}
+.repair .bar i{display:block;height:100%;width:100%;background:#7DB7FF;transform-origin:left;transform:scaleX(0)}
+.repair.ok{border-style:solid}
+@media (min-width:1100px) and (min-height:560px){.repair{position:absolute;right:24px;bottom:22px;margin:0}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 </style>
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
+<canvas id="wake" aria-hidden="true"></canvas>
 <div id="comet" aria-hidden="true"></div>
 
 <main class="view" id="inicio">
@@ -107,6 +118,7 @@ html,body{background:#000308;color:var(--cloud);font-family:var(--sans);font-wei
 
 <main class="view" id="consultoria" hidden>
   <a class="back" href="#inicio">← Volver</a>
+  <div class="logo2" id="brand2">2894_</div>
   <h1 class="svc"><span class="metal">Conoce nuestro servicio de</span> <span class="metal big">CONSULTORÍA</span></h1>
   <p class="lead">Del análisis de tendencias al concepto y al prototipo: diseño estratégico y desarrollo de producto digital para que tu equipo decida qué construir y cómo.</p>
   <ul class="chips">
@@ -118,6 +130,11 @@ html,body{background:#000308;color:var(--cloud);font-family:var(--sans);font-wei
     <li>Prototipado</li>
     <li>Estrategia de producto digital</li>
   </ul>
+  <div class="repair" id="repair" role="status">
+    <p class="t">Zona de reparación · cursor</p>
+    <p class="s" id="rstate">Estela: sin señal</p>
+    <div class="bar"><i id="rbar"></i></div>
+  </div>
 </main>
 
 <div id="cursors" aria-hidden="true"></div>
@@ -168,10 +185,33 @@ const starAt = () => onScreen(472,530);
 /* ───────── cielo de la página interna ───────── */
 const sky = $("#sky"), bg = sky.getContext("2d");
 let W, H, field = [];
+const wake = $("#wake"), wk = wake.getContext("2d");
+let sparks = [], repaired = false, lastSpark = null;
+/* estela: chispas azules a lo largo del recorrido; en consultoría funciona una vez reparada */
+function spark(x,y) {
+  if (reduced || (!$("#consultoria").hidden && !repaired)) { lastSpark = null; return; }
+  const from = lastSpark || [x,y], d = Math.hypot(x-from[0], y-from[1]), n = Math.min(14, Math.ceil(d/6));
+  for (let i=1;i<=n;i++) {
+    const t = i/n;
+    sparks.push({x:from[0]+(x-from[0])*t+(rnd()-.5)*10, y:from[1]+(y-from[1])*t+(rnd()-.5)*10, r:1+rnd()*rnd()*2.4, vx:(rnd()-.5)*14, vy:6+rnd()*18, a:0, life:.7+rnd()*.7, c:rnd()<.5?"#94CCF4":"#F2FAFF"});
+  }
+  if (sparks.length > 320) sparks.splice(0, sparks.length-320);
+  lastSpark = [x,y];
+}
+function drawWake(dt) {
+  wk.clearRect(0,0,W,H);
+  sparks = sparks.filter(p => (p.a += dt) < p.life);
+  for (const p of sparks) {
+    const k = 1 - p.a/p.life, x = p.x+p.vx*p.a, y = p.y+p.vy*p.a;
+    wk.fillStyle = p.c;
+    wk.globalAlpha = .22*k; wk.beginPath(); wk.arc(x,y,p.r*3.2,0,6.2832); wk.fill();
+    wk.globalAlpha = .85*k; wk.beginPath(); wk.arc(x,y,p.r*(.5+.5*k),0,6.2832); wk.fill();
+  }
+}
 function resize() {
   const dpr = Math.min(devicePixelRatio||1, 2);
   W = sky.clientWidth; H = sky.clientHeight;
-  sky.width = W*dpr; sky.height = H*dpr; bg.setTransform(dpr,0,0,dpr,0,0);
+  sky.width = wake.width = W*dpr; sky.height = wake.height = H*dpr; bg.setTransform(dpr,0,0,dpr,0,0); wk.setTransform(dpr,0,0,dpr,0,0);
   field = Array.from({length:Math.min(520, W*H/2400|0)}, () => ({x:rnd()*W, y:rnd()*H, r:.6+rnd()*rnd()*1.6, a:.45+rnd()*.55, f:rnd()*6.28, v:.3+rnd()}));
 }
 let last = 0;
@@ -183,7 +223,9 @@ function draw(now) {
     bg.globalAlpha = 1; bg.fillStyle = "#000308"; bg.fillRect(0,0,W,H); bg.fillStyle = "#cfe2fb";
     for (const s of field) { bg.globalAlpha = s.a*(.75+.25*Math.sin(T*s.v+s.f)); bg.beginPath(); bg.arc(s.x,s.y,s.r,0,6.2832); bg.fill(); }
   }
+  drawWake(Math.min(.05,real));
   step(Math.min(.25,real));
+  stepOrbit();
 }
 
 /* ───────── agentes: rápidos y luego se van ───────── */
@@ -475,33 +517,109 @@ function visit() {
 /* ───────── página del servicio: los agentes colocan los chips ───────── */
 const chips = [...document.querySelectorAll(".chips li")];
 let served = false;
-function chipsDone() { served = true; chips.forEach(c => { c.classList.add("on"); c.style.transform = ""; }); }
+const logo2 = $("#brand2");
+/* órbita: en pantallas anchas las pills giran alrededor de «Consultoría»; en móvil flotan en su sitio */
+let orbit = null;
+const startOrbit = () => { if (!reduced) orbit = {t:0, last:performance.now(), phase:null, off:chips.map(() => [0,0])}; };
+function stepOrbit() {
+  if (!orbit || $("#consultoria").hidden) return;
+  const now = performance.now(), dt = Math.min(.1,(now-orbit.last)/1000); orbit.last = now;
+  if (!document.querySelector(".chips li:hover")) orbit.t += dt;   // se detiene al pasar el ratón
+  const wide = W >= 900 && H >= 560, k = ease(Math.min(1, orbit.t/2.5));
+  const a = $(".svc").getBoundingClientRect(), b = $(".lead").getBoundingClientRect();
+  const cx = W/2, cy = (a.top+b.bottom)/2, rx = W*.4, ry = Math.min(H*.39, cy-70, H-cy-50);
+  const base = chips.map((c,i) => { const r = c.getBoundingClientRect(), o = orbit.off[i]; return [r.left+r.width/2-o[0], r.top+r.height/2-o[1]]; });
+  if (!orbit.phase) {   // ángulos repartidos por igual, respetando el orden en que están para que no se crucen
+    const ang = base.map(([x,y],i) => [Math.atan2((y-cy)/ry,(x-cx)/rx), i]).sort((p,q) => p[0]-q[0]);
+    orbit.phase = []; ang.forEach(([,i],n) => orbit.phase[i] = ang[0][0] + n*2*Math.PI/chips.length);
+  }
+  chips.forEach((c,i) => {
+    const [x,y] = base[i], th = orbit.phase[i] + orbit.t*2*Math.PI/70;   // una vuelta cada 70 s
+    const o = wide ? [(cx+rx*Math.cos(th)-x)*k, (cy+ry*Math.sin(th)-y)*k] : [Math.sin(orbit.t*.6+i*1.7)*6*k, Math.cos(orbit.t*.5+i*2.3)*5*k];
+    orbit.off[i] = o; c.style.transform = `translate(${o[0]}px,${o[1]}px)`;
+  });
+}
+function setRepair(k) {
+  $("#rbar").style.transform = `scaleX(${k})`;
+  $("#repair").classList.toggle("ok", k >= 1);
+  $("#rstate").textContent = k >= 1 ? "Estela reparada · mueve el cursor" : k > 0 ? `Ajustando estela… ${Math.round(k*100)}%` : "Estela: sin señal";
+  if (k >= 1) repaired = true;
+}
+function chipsDone() {
+  served = true; setRepair(1);
+  chips.forEach(c => { c.classList.add("on"); c.style.transform = ""; });
+  logo2.classList.add("on"); logo2.style.transform = "";
+  startOrbit();
+}
 function hideAgents() { clearFlying(); $("#co").classList.remove("try"); jobs = []; $("#cursors").style.visibility = "hidden"; }
 function buildService() {
   if (served || reduced) return chipsDone();
   $("#cursors").style.visibility = "";
+  orbit = null;
+  chips.forEach(c => { c.classList.remove("on"); c.style.transform = ""; });
+  logo2.classList.remove("on"); logo2.style.transform = "";
   for (const n in AGENTS) AGENTS[n].el.querySelector("b").textContent = n;
   place("Ale",-240,H*.25); place("Juan",W+40,H*.3); place("Julio",-240,H*.75); place("Sam",W+40,H*.85);
-  const order = ["Ale","Juan","Julio","Sam","Ale","Juan","Julio"];
+  const center = el => () => { const r = el.getBoundingClientRect(); return [r.left+r.width/2, r.top+r.height/2]; };
+
+  /* Ale pregunta por el logo y Juan lo trae */
+  does("Ale",.3,"¿Ponemos el logo?");
+  move("Ale",.3,.9,() => [Math.max(10, W/2-190), 56]);
+  let lift;   // desde dónde llega el logo: fuera de la pantalla, por la derecha
+  const fromOutside = () => { if (lift === undefined) { const r = logo2.getBoundingClientRect(); lift = W - r.left + 40; logo2.style.transform = `translateX(${lift}px)`; } };
+  job(1.2,.01,() => { fromOutside(); AGENTS.Juan.el.querySelector("b").textContent = "Juan · ¡Voy!"; });
+  move("Juan",1.2,.5,center(logo2));
+  job(1.8,1.4,k => { fromOutside(); logo2.classList.add("on"); logo2.style.transform = `translateX(${lift*(1-ease(k))}px)`; place("Juan",...center(logo2)()); }, () => logo2.style.transform = "");
+  does("Ale",3.3,"¡Perfecto!");
+
+  /* Sam repara la estela del cursor */
+  if (!repaired) {
+    setRepair(0);
+    const zone = $("#repair"), at = (fx,fy) => () => { const r = zone.getBoundingClientRect(); return [r.left+r.width*fx, r.top+r.height*fy]; };
+    does("Sam",.8,"reparando el cursor");
+    move("Sam",.8,1.2,at(.1,.85));
+    job(2.2,3.6,(k) => { setRepair(Math.min(.99,k)); place("Sam",...at(.06+.88*k,.85)()); }, () => setRepair(1));
+    does("Sam",6,"probando la estela");
+    /* la prueba en vivo: Sam traza un recorrido que deja chispas */
+    job(6.1,2.4,k => {
+      const [x,y] = at(.5,0)(), t = k*Math.PI*2;
+      place("Sam", Math.min(W-30, x + Math.sin(t)*Math.min(150,W*.3)), y - 46 + Math.sin(t*2)*30);
+      spark(AGENTS.Sam.x, AGENTS.Sam.y);
+    }, () => lastSpark = null);
+    does("Sam",8.7,"estela lista");
+  } else { setRepair(1); does("Sam",.8,"estela lista"); move("Sam",.8,1.2,() => [W*.8,H*.8]); }
+
+  /* los otros tres colocan los chips */
+  delay = 2.8;
+  const order = ["Julio","Ale","Juan"];
   chips.forEach((chip,i) => {
-    const n = order[i], at = (i < 4 ? 1.6 + i*.55 : 4.6 + (i-4)*.6);
+    const n = order[i%3], at = 1.6 + i*.75;
     let off;   // desplazamiento hasta fuera de la pantalla, por el lado más cercano
     const outside = () => { if (off === undefined) { const r = chip.getBoundingClientRect(); off = r.left+r.width/2 < W/2 ? -(r.right+30) : W-r.left+30; chip.style.transform = `translateX(${off}px)`; } };
-    const center = () => { const r = chip.getBoundingClientRect(); return [r.left+r.width/2, r.top+r.height/2]; };
     job(at-.8,.01,() => { outside(); AGENTS[n].el.querySelector("b").textContent = `${n} · pone un chip`; });
-    move(n,at-.8,.75,center);
-    job(at,1.2,k => { outside(); chip.classList.add("on"); chip.style.transform = `translateX(${off*(1-ease(k))}px)`; place(n,...center()); }, () => chip.style.transform = "");
+    move(n,at-.8,.75,center(chip));
+    job(at,1.1,k => { outside(); chip.classList.add("on"); chip.style.transform = `translateX(${off*(1-ease(k))}px)`; place(n,...center(chip)()); }, () => chip.style.transform = "");
   });
-  ["Ale","Juan","Julio","Sam"].forEach((n,i) => does(n,8+i*.12,"listo"));
-  leave("Ale",8.7, () => -260, () => H*.3);
-  leave("Juan",8.85, () => W+80, () => H*.12);
-  leave("Julio",9, () => -260, () => H*.9);
-  leave("Sam",9.15, () => W+80, () => H+80);
-  job(10.1,.01,() => { served = true; $("#cursors").style.visibility = "hidden"; });
+  delay = 0;
+
+  ["Ale","Julio","Sam"].forEach((n,i) => does(n,10.5+i*.12,"listo"));
+  leave("Ale",11.2, () => -260, () => H*.3);
+  leave("Julio",11.35, () => -260, () => H*.9);
+  leave("Sam",11.5, () => W+80, () => H+80);
+
+  /* un segundo después de la última pill, Juan las pone a girar */
+  does("Juan",10.1,"a orbitar");
+  move("Juan",10.1,.85,center(chips[0]));
+  job(11,.01,startOrbit);
+  job(11,2.8,() => place("Juan",...center(chips[0])()));
+  does("Juan",13.8,"listo");
+  leave("Juan",14.2, () => W+80, () => H*.12);
+  job(15.2,.01,() => { served = true; $("#cursors").style.visibility = "hidden"; });
 }
 
 /* ───────── interacciones ───────── */
 addEventListener("pointermove", e => {
+  spark(e.clientX, e.clientY);
   const m = e.target.closest && e.target.closest(".metal");
   if (m) { const r=m.getBoundingClientRect(); m.style.setProperty("--mx",(e.clientX-r.left)/r.width*100+"%"); }
 });
