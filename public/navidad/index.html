@@ -84,13 +84,6 @@ html,body{background:#000308;color:var(--cloud);font-family:var(--sans);font-wei
 #wake{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
 .logo2{position:absolute;top:28px;left:50%;translate:-50% 0;font:700 15px "DM Sans",sans-serif;letter-spacing:-.01em;opacity:0;animation:asegura .3s 14s forwards}
 .logo2.on{opacity:1}
-.repair{margin-top:22px;width:232px;text-align:left;padding:10px 14px 12px;border-radius:8px;border:1px dashed rgba(125,183,255,.45);background:rgba(125,183,255,.05)}
-.repair .t{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#7DB7FF}
-.repair .s{font-size:12px;color:#c9d8ee;margin:5px 0 8px}
-.repair .bar{height:3px;border-radius:2px;background:rgba(125,183,255,.18);overflow:hidden}
-.repair .bar i{display:block;height:100%;width:100%;background:#7DB7FF;transform-origin:left;transform:scaleX(0)}
-.repair.ok{border-style:solid}
-@media (min-width:1100px) and (min-height:560px){.repair{position:absolute;right:24px;bottom:22px;margin:0}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 </style>
 </head>
@@ -130,11 +123,6 @@ html,body{background:#000308;color:var(--cloud);font-family:var(--sans);font-wei
     <li>Prototipado</li>
     <li>Estrategia de producto digital</li>
   </ul>
-  <div class="repair" id="repair" role="status">
-    <p class="t">Zona de reparación · cursor</p>
-    <p class="s" id="rstate">Estela: sin señal</p>
-    <div class="bar"><i id="rbar"></i></div>
-  </div>
 </main>
 
 <div id="cursors" aria-hidden="true"></div>
@@ -186,10 +174,10 @@ const starAt = () => onScreen(472,530);
 const sky = $("#sky"), bg = sky.getContext("2d");
 let W, H, field = [];
 const wake = $("#wake"), wk = wake.getContext("2d");
-let sparks = [], repaired = false, lastSpark = null;
-/* estela de la página de consultoría: funciona una vez reparada */
+let sparks = [], lastSpark = null;
+/* estela del cursor en la página de consultoría */
 function spark(x,y) {
-  if (reduced || $("#consultoria").hidden || !repaired) { lastSpark = null; return; }   // la principal conserva solo su estela original
+  if (reduced || $("#consultoria").hidden) { lastSpark = null; return; }   // la principal conserva solo su estela original
   const from = lastSpark || [x,y], d = Math.hypot(x-from[0], y-from[1]), n = Math.min(14, Math.ceil(d/6));
   for (let i=1;i<=n;i++) {
     const t = i/n;
@@ -539,14 +527,8 @@ function stepOrbit() {
     orbit.off[i] = o; c.style.transform = `translate(${o[0]}px,${o[1]}px)`;
   });
 }
-function setRepair(k) {
-  $("#rbar").style.transform = `scaleX(${k})`;
-  $("#repair").classList.toggle("ok", k >= 1);
-  $("#rstate").textContent = k >= 1 ? "Estela reparada · mueve el cursor" : k > 0 ? `Ajustando estela… ${Math.round(k*100)}%` : "Estela: sin señal";
-  if (k >= 1) repaired = true;
-}
 function chipsDone() {
-  served = true; setRepair(1);
+  served = true;
   chips.forEach(c => { c.classList.add("on"); c.style.transform = ""; });
   logo2.classList.add("on"); logo2.style.transform = "";
   startOrbit();
@@ -572,28 +554,11 @@ function buildService() {
   job(1.8,1.4,k => { fromOutside(); logo2.classList.add("on"); logo2.style.transform = `translateX(${lift*(1-ease(k))}px)`; place("Juan",...center(logo2)()); }, () => logo2.style.transform = "");
   does("Ale",3.3,"¡Perfecto!");
 
-  /* Sam repara la estela del cursor */
-  if (!repaired) {
-    setRepair(0);
-    const zone = $("#repair"), at = (fx,fy) => () => { const r = zone.getBoundingClientRect(); return [r.left+r.width*fx, r.top+r.height*fy]; };
-    does("Sam",.8,"reparando el cursor");
-    move("Sam",.8,1.2,at(.1,.85));
-    job(2.2,3.6,(k) => { setRepair(Math.min(.99,k)); place("Sam",...at(.06+.88*k,.85)()); }, () => setRepair(1));
-    does("Sam",6,"probando la estela");
-    /* la prueba en vivo: Sam traza un recorrido que deja chispas */
-    job(6.1,2.4,k => {
-      const [x,y] = at(.5,0)(), t = k*Math.PI*2;
-      place("Sam", Math.min(W-30, x + Math.sin(t)*Math.min(150,W*.3)), y - 46 + Math.sin(t*2)*30);
-      spark(AGENTS.Sam.x, AGENTS.Sam.y);
-    }, () => lastSpark = null);
-    does("Sam",8.7,"estela lista");
-  } else { setRepair(1); does("Sam",.8,"estela lista"); move("Sam",.8,1.2,() => [W*.8,H*.8]); }
-
-  /* los otros tres colocan los chips */
+  /* entre todos colocan los chips */
   delay = 2.8;
-  const order = ["Julio","Ale","Juan"];
+  const order = ["Julio","Ale","Juan","Sam"];
   chips.forEach((chip,i) => {
-    const n = order[i%3], at = 1.6 + i*.75;
+    const n = order[i%4], at = 1.6 + i*.75;
     let off;   // desplazamiento hasta fuera de la pantalla, por el lado más cercano
     const outside = () => { if (off === undefined) { const r = chip.getBoundingClientRect(); off = r.left+r.width/2 < W/2 ? -(r.right+30) : W-r.left+30; chip.style.transform = `translateX(${off}px)`; } };
     job(at-.8,.01,() => { outside(); AGENTS[n].el.querySelector("b").textContent = `${n} · pone un chip`; });
