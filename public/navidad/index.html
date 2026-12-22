@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2894_ · Feliz Navidad 2027</title>
+<meta name="claude:search" content="Tarjeta navideña minimalista de 2894_ sobre su consultoría en IA: un cielo estrellado con una estrella azul, cuatro cursores con nombre que arman la página en segundos.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400&family=DM+Sans:wght@700&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{--cloud:#F7F8FA;--sky:#7DB7FF;--serif:"Bodoni Moda",Didot,serif;--sans:"Jost",system-ui,sans-serif;--tw:400;--ts:.86}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#000308;color:var(--cloud);font-family:var(--sans);font-weight:300;overflow-x:hidden}
+#sky{position:fixed;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+/* componente original en espejo vertical: solo se voltea, ancho y alto escalan igual */
+#comet{position:fixed;left:0;top:0;width:100%;height:100%;transform:scaleY(-1);pointer-events:none}
+#comet[hidden]{display:none}
+@media (max-aspect-ratio:1/1){#comet{width:200%;left:-50%}}
+.view{position:relative;z-index:1;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;padding:28px 24px 22px;text-align:center}
+.view[hidden]{display:none}
+.brand{margin-bottom:calc(27vh + 30px);margin-bottom:calc(27dvh + 30px);font:700 15px "DM Sans",sans-serif;letter-spacing:-.01em;opacity:0;transition:opacity 1s}
+.greet{font-size:clamp(14px,1.3vw,17px);letter-spacing:.04em;margin-top:14px;color:#c9d8ee}
+.msg{max-width:42em;margin-top:22px;font-weight:300;font-size:clamp(13px,1.9vh,15.5px);line-height:1.65;color:#bccbe2;text-wrap:pretty}
+.msg p+p{margin-top:.85em}
+.ch{visibility:hidden}.ch.on{visibility:visible}
+@media (max-width:640px){
+  .brand{margin-bottom:calc(21vh + 26px);margin-bottom:calc(21dvh + 26px)}
+  .msg{font-size:clamp(12px,1.75vh,13.5px);line-height:1.5;margin-top:16px}
+  .msg p+p{margin-top:.7em}
+}
+.metal{display:inline-block;padding:0 .08em .1em;--mx:50%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  background-image:linear-gradient(180deg,#fff 0%,#e8f0fc 50%,#c8d7ee 75%,#f2f6ff 100%);transition:filter .5s}
+.metal:hover{background-image:linear-gradient(105deg,transparent calc(var(--mx) - 18%),#fff var(--mx),transparent calc(var(--mx) + 18%)),
+  linear-gradient(176deg,#bccbe4 0%,#fbfdff 30%,#a9bddc 52%,#eef4ff 72%,#b7c8e4 100%);filter:drop-shadow(0 0 8px rgba(148,204,244,.3))}
+
+.links{margin-top:auto;padding-top:26px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 34px}
+.link{color:var(--cloud);text-decoration:none;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;padding:10px 0;border-bottom:1px solid transparent;opacity:0;transition:opacity .5s,border-color .5s}
+.link.on{opacity:.38}
+.link.on:hover,.link.on:focus-visible{opacity:1;border-bottom-color:rgba(148,204,244,.6);outline:none}
+.note{height:14px;font-size:11px;color:var(--sky);opacity:.8}
+
+#cursors{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden}
+.cur{position:absolute;left:0;top:0;will-change:transform}
+.cur svg{display:block}
+.cur b{position:absolute;left:11px;top:13px;font:400 12px var(--sans);letter-spacing:.04em;padding:2px 8px;border-radius:5px;background:var(--c);color:var(--t);white-space:nowrap}
+
+.link.on.new{opacity:.85;border-bottom-color:rgba(148,204,244,.6)}
+.link.on.try{opacity:1;border-bottom-color:rgba(148,204,244,.6)}
+.sel{background:rgba(125,183,255,.32);color:#fff;border-radius:2px}
+#comet{transition:filter 1.2s}
+.back{align-self:flex-start;color:var(--cloud);text-decoration:none;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;opacity:.45;transition:opacity .3s}
+.back:hover,.back:focus-visible{opacity:1}
+#consultoria{justify-content:center;padding-top:72px}
+#consultoria .back{position:absolute;left:24px;top:28px}
+.svc{font-family:var(--serif);font-weight:400;font-size:clamp(20px,2.4vw,32px);line-height:1.2;animation:aparece 1.2s both}
+.svc .big{display:block;width:fit-content;margin:6px auto 0;font-size:clamp(38px,6.4vw,88px);letter-spacing:.04em}
+.lead{max-width:34em;margin-top:22px;font-size:clamp(14px,1.35vw,18px);line-height:1.65;color:#bccbe2;text-wrap:balance;animation:aparece 1.2s .4s both}
+@keyframes aparece{from{opacity:0;translate:0 10px}}
+.chips{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:34px;max-width:620px}
+.chips li{font-size:13px;letter-spacing:.04em;white-space:nowrap;padding:8px 14px;border-radius:6px;color:#dbe7fa;border:1px solid rgba(148,204,244,.28);background:rgba(125,183,255,.07);opacity:0;transition:border-color .3s,box-shadow .3s}
+.chips li.on{opacity:1}
+.chips li{animation:asegura .3s 14s forwards}
+@keyframes asegura{to{opacity:1}}
+.chips li:hover{border-color:rgba(148,204,244,.75);box-shadow:0 0 14px rgba(148,204,244,.25)}
+/* en pantallas anchas los chips rodean el texto */
+@media (min-width:1100px) and (min-height:560px){
+  .chips{display:contents}
+  .chips li{position:absolute}
+  .chips li:nth-child(1){left:13%;top:19%}
+  .chips li:nth-child(2){right:16%;top:15%}
+  .chips li:nth-child(3){left:6%;top:47%}
+  .chips li:nth-child(4){right:6%;top:42%}
+  .chips li:nth-child(5){left:15%;top:76%}
+  .chips li:nth-child(6){right:17%;top:73%}
+  .chips li:nth-child(7){left:50%;translate:-50% 0;top:85%}
+  .lead{max-width:32em}
+}
+#grid{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity .9s}
+#grid rect{fill:rgba(125,183,255,.075)}
+#grid line{stroke:rgba(125,183,255,.55);stroke-width:1}
+#grid line.h{stroke-dasharray:5 5}
+.fly{position:absolute;left:0;top:0;will-change:transform}
+.fly.chip{font-size:12px;letter-spacing:.04em;white-space:nowrap;padding:7px 12px;border-radius:6px;color:#dbe7fa;border:1px solid rgba(148,204,244,.6);background:#0b1526;transition:opacity .4s,scale .4s}
+#wake{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.logo2{position:absolute;top:28px;left:50%;translate:-50% 0;font:700 15px "DM Sans",sans-serif;letter-spacing:-.01em;opacity:0;animation:asegura .3s 14s forwards}
+.logo2.on{opacity:1}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<canvas id="wake" aria-hidden="true"></canvas>
+<div id="comet" aria-hidden="true"></div>
+
+<main class="view" id="inicio">
+  <div class="brand" id="brand">2894_</div>
+  
+  <h1 class="sr">2894_ te desea feliz Navidad</h1>
+  <p class="greet" id="l2"><span class="metal">Feliz Navidad y próspero año 2027</span></p>
+  <div class="msg">
+    <p id="m1">Este 2026 ha sido increíble gracias a ti. Gracias por confiar en nosotros, por hacer preguntas, por probar, equivocarte para volver a intentarlo. Por seguir creando a tu manera.</p>
+    <p id="m2">Estamos aquí por quienes introducen la IA dentro de su flujo de diseño: jugando con agentes en Figma o VS Code, transcribiendo entrevistas de usuarios, entendiendo wtf es un MCP… Por quienes pasaron de “esto no sé para qué sirve” a “esto me ahorra una tarde”.</p>
+    <p id="m3">Lo nuestro es el cambio y vivimos en una ensoñación consciente: vemos posibilidades, intentamos hacer sentido del ruido y llegamos primero para compartirlo después. Tú ya formas parte de ello.</p>
+  </div>
+  <nav class="links">
+    <a class="link" id="li" href="#" target="_blank" rel="noopener">2894 en LinkedIn</a>
+    <a class="link" id="co" href="#consultoria">Conoce nuestro servicio de consultoría</a>
+  </nav>
+  <div class="note" id="note" role="status"></div>
+</main>
+
+<main class="view" id="consultoria" hidden>
+  <a class="back" href="#inicio">← Volver</a>
+  <div class="logo2" id="brand2">2894_</div>
+  <h1 class="svc"><span class="metal">Conoce nuestro servicio de</span> <span class="metal big">CONSULTORÍA</span></h1>
+  <p class="lead">Del análisis de tendencias al concepto y al prototipo: diseño estratégico y desarrollo de producto digital para que tu equipo decida qué construir y cómo.</p>
+  <ul class="chips">
+    <li>IA Maturity Assessment</li>
+    <li>Trend analysis</li>
+    <li>Diseño estratégico</li>
+    <li>Conceptualización</li>
+    <li>Product discovery</li>
+    <li>Prototipado</li>
+    <li>Estrategia de producto digital</li>
+  </ul>
+</main>
+
+<div id="cursors" aria-hidden="true"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="/navidad/comet-orbit.js"></script>
+<script>
+/* Página de LinkedIn de 2894 */
+const LINKEDIN_URL = "https://www.linkedin.com/company/2894-studio/";
+
+const $ = s => document.querySelector(s);
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const rnd = Math.random;
+
+/* ───────── estrella: componente Comet Orbit original ───────── */
+let comet;
+const COMET = {
+  look:{glow:10, flares:10, twinkle:10, meteors:0, sunActivity:0},
+  interaction:{drag:false, hover:5, press:"off", trail:true, parallax:0, scroll:false},
+  entrance:{animate:!reduced, delay:3.6, duration:5},
+  advanced:{edgeFade:0},
+};
+// escala reducida para que, con la estrella centrada, la estela siga cabiendo
+const starScale = () => innerWidth <= innerHeight ? .92 : .77;
+const starTop = () => innerWidth <= innerHeight ? .18 : .22;   // altura de la estrella en pantalla
+// centra el brillo principal con el mensaje
+function starPlacement(h) {
+  const w = h.offsetWidth, ht = h.offsetHeight, k = Math.min(w/1358, ht/764), sc = starScale();
+  const lift = ht/2 - (530-382)*k - ht*starTop();
+  return {x: (679-472)*k*sc/w*100, y: ((530-382)*k*(1-sc) + lift)/ht*100};
+}
+function mountComet() {
+  const host = $("#comet");
+  COMET.placement = starPlacement(host);
+  COMET.scale = starScale()*100;
+  if (comet) comet.unmount();
+  comet = ReactDOM.createRoot(host);
+  ReactDOM.flushSync(() => comet.render(React.createElement(window.CometOrbit, {...COMET, style:{aspectRatio:"auto"}})));
+}
+/* punto del escenario 1358×764 → pantalla (estrella en 472,530; estela volteada) */
+function onScreen(sx,sy) {
+  const h = $("#comet"), k = Math.min(h.offsetWidth/1358, h.offsetHeight/764)*starScale();
+  return [W/2 + (sx-472)*k, H*starTop() - (sy-530)*k];
+}
+const starAt = () => onScreen(472,530);
+
+/* ───────── cielo de la página interna ───────── */
+const sky = $("#sky"), bg = sky.getContext("2d");
+let W, H, field = [];
+const wake = $("#wake"), wk = wake.getContext("2d");
+let sparks = [], lastSpark = null;
+/* estela del cursor en la página de consultoría */
+function spark(x,y) {
+  if (reduced || $("#consultoria").hidden) { lastSpark = null; return; }   // la principal conserva solo su estela original
+  const from = lastSpark || [x,y], d = Math.hypot(x-from[0], y-from[1]), n = Math.min(14, Math.ceil(d/6));
+  for (let i=1;i<=n;i++) {
+    const t = i/n;
+    sparks.push({x:from[0]+(x-from[0])*t+(rnd()-.5)*10, y:from[1]+(y-from[1])*t+(rnd()-.5)*10, r:.6+rnd()*rnd()*2.2, vx:(rnd()-.5)*14, vy:6+rnd()*18, a:0, life:.7+rnd()*.7, c:rnd()<.5?"#94CCF4":"#F2FAFF"});
+  }
+  if (sparks.length > 320) sparks.splice(0, sparks.length-320);
+  lastSpark = [x,y];
+}
+function drawWake(dt) {
+  wk.clearRect(0,0,W,H);
+  sparks = sparks.filter(p => (p.a += dt) < p.life);
+  for (const p of sparks) {
+    const k = 1 - p.a/p.life, x = p.x+p.vx*p.a, y = p.y+p.vy*p.a;
+    wk.fillStyle = p.c;
+    wk.globalAlpha = .16*k; wk.beginPath(); wk.arc(x,y,p.r*3.2,0,6.2832); wk.fill();
+    wk.globalAlpha = .85*k; wk.beginPath(); wk.arc(x,y,p.r*(.5+.5*k),0,6.2832); wk.fill();
+  }
+}
+function resize() {
+  const dpr = Math.min(devicePixelRatio||1, 2);
+  W = sky.clientWidth; H = sky.clientHeight;
+  sky.width = wake.width = W*dpr; sky.height = wake.height = H*dpr; bg.setTransform(dpr,0,0,dpr,0,0); wk.setTransform(dpr,0,0,dpr,0,0);
+  field = Array.from({length:Math.min(520, W*H/2400|0)}, () => ({x:rnd()*W, y:rnd()*H, r:.6+rnd()*rnd()*1.6, a:.45+rnd()*.55, f:rnd()*6.28, v:.3+rnd()}));
+}
+let last = 0;
+function draw(now) {
+  requestAnimationFrame(draw);
+  const real = (now-last)/1000||.016; last = now;
+  if (!$("#consultoria").hidden) {
+    const T = reduced ? 0 : now/1000;
+    bg.globalAlpha = 1; bg.fillStyle = "#000308"; bg.fillRect(0,0,W,H); bg.fillStyle = "#cfe2fb";
+    for (const s of field) { bg.globalAlpha = s.a*(.75+.25*Math.sin(T*s.v+s.f)); bg.beginPath(); bg.arc(s.x,s.y,s.r,0,6.2832); bg.fill(); }
+  }
+  drawWake(Math.min(.05,real));
+  step(Math.min(.25,real));
+  stepOrbit();
+}
+
+/* ───────── agentes: rápidos y luego se van ───────── */
+const AGENTS = {Ale:["#7DB7FF","#0B0B0D"], Juan:["#0A46FF","#fff"], Julio:["#F7F8FA","#0B0B0D"], Sam:["#E6E8EC","#0A46FF"]};
+for (const [n,[c,t]] of Object.entries(AGENTS)) {
+  const el = document.createElement("div"); el.className="cur"; el.style.cssText=`--c:${c};--t:${t}`;
+  el.innerHTML = `<svg width="17" height="19" viewBox="0 0 20 22"><path d="M2 2l15 8-7 1.6L6.5 19z" fill="${c}" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg><b>${n}</b>`;
+  $("#cursors").append(el); AGENTS[n] = {el, x:0, y:0};
+}
+let clock = 0, jobs = [];
+function step(dt) {
+  clock += dt;
+  const current = jobs; jobs = [];
+  const pending = current.filter(j => {
+    if (clock < j.at) return true;
+    const k = Math.min(1,(clock-j.at)/j.dur), e = 1-Math.pow(1-k,3);
+    try { j.fn(e); if (k===1) j.done && j.done(); }
+    catch (err) { console.error(err); return false; }
+    return k < 1;
+  });
+  jobs = pending.concat(jobs);   // conserva los trabajos añadidos durante este paso
+}
+let delay = 0;   // desplaza un bloque entero de la coreografía
+const job = (at,dur,fn,done) => jobs.push({at:clock+delay+at, dur, fn, done});
+function place(n,x,y) { const a=AGENTS[n]; a.x=x; a.y=y; a.el.style.transform=`translate(${x}px,${y}px)`; }
+const ease = k => k<.5 ? 4*k*k*k : 1-Math.pow(-2*k+2,3)/2;
+function move(n,at,dur,to,each,curve=ease) {
+  let from;
+  job(at,dur,k => {
+    const a = AGENTS[n]; from ||= [a.x,a.y];
+    const e = curve(k), [x,y] = to();
+    place(n, from[0]+(x-from[0])*e, from[1]+(y-from[1])*e); each && each(e);
+  });
+}
+const does = (n,at,verb) => job(at,.01,() => AGENTS[n].el.querySelector("b").textContent = verb ? `${n} · ${verb}` : n);
+const rect = s => $(s).getBoundingClientRect();
+const mid = s => () => { const r=rect(s); return [r.left+r.width/2, r.top+r.height/2]; };
+
+/* Julio escribe letra a letra; el cursor va detrás de la última */
+const TEXTS = ["#l2","#m1","#m2","#m3"];
+function prep(sel) {
+  const el = $(sel).querySelector(".metal, .was-metal") || $(sel);
+  el.dataset.text ||= el.textContent;
+  if (el.classList.contains("metal")) { el.classList.remove("metal"); el.classList.add("was-metal"); }
+  el.textContent = "";
+  el.dataset.text.split(" ").forEach((word,i) => {
+    if (i) el.append(" ");
+    const w = document.createElement("span"); w.style.whiteSpace = "nowrap";
+    for (const c of word) { const ch = document.createElement("span"); ch.className = "ch"; ch.textContent = c; w.append(ch); }
+    el.append(w);
+  });
+}
+function complete(sel) {
+  const el = $(sel).querySelector(".was-metal, .metal") || $(sel);
+  if (el.dataset.text) el.textContent = el.dataset.text;
+  if (el.classList.contains("was-metal")) { el.classList.remove("was-metal"); el.classList.add("metal"); }
+}
+function write(sel,at,dur) {
+  let chars, shown = 0;
+  const get = () => chars ||= [...$(sel).querySelectorAll(".ch")];
+  move("Julio",at-.25,.25,() => { const r=get()[0].getBoundingClientRect(); return [r.left, r.top+r.height*.6]; });
+  job(at,dur,k => {
+    const list = get(), n = Math.round(list.length*k);
+    while (shown < n) list[shown++].classList.add("on");
+    const r = list[Math.max(0,n-1)].getBoundingClientRect(); place("Julio", r.right, r.top+r.height*.6);
+  }, () => complete(sel));
+}
+/* arrastrar un elemento hasta su sitio */
+function drag(n,sel,at,dur,dx,dy) {
+  const el = () => $(sel);
+  move(n,at-.45,.45,() => { const r=el().getBoundingClientRect(); return [r.left+r.width/2, r.top+r.height/2]; });
+  let base;
+  job(at,dur,k => {
+    const e = ease(k);
+    el().style.transform = `translate(${dx*(1-e)}px,${dy*(1-e)}px)`;
+    const r = el().getBoundingClientRect(); place(n, r.left+r.width/2, r.top+r.height/2);
+  }, () => el().style.transform = "");
+}
+
+/* Ale planifica: columnas, márgenes y líneas guía antes de colocar nada */
+function planGrid() {
+  const NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS,"svg");
+  svg.id = "grid"; svg.setAttribute("aria-hidden","true");
+  const el = (tag,attrs) => { const e = document.createElementNS(NS,tag); for (const k in attrs) e.setAttribute(k,attrs[k]); svg.append(e); return e; };
+  const cols = W < 640 ? 4 : 8, gutter = W < 640 ? 10 : 18, width = Math.min(820, W-40), x0 = (W-width)/2, cw = (width-gutter*(cols-1))/cols;
+  $(".view").before(svg);
+  /* columnas: bajan una tras otra */
+  for (let i=0;i<cols;i++) {
+    const x = x0 + i*(cw+gutter), r = el("rect",{x, y:0, width:cw, height:0});
+    job(.25+i*(.8/cols),.6,k => r.setAttribute("height",H*k));
+  }
+  move("Ale",0,.25,() => [x0, 10]);
+  move("Ale",.25,1.1,() => [x0+width, H*.16], null, k => k);
+  /* líneas guía: logo, estrella, saludo, mensaje y botones */
+  const guides = [rect("#brand").bottom+8, starAt()[1], rect("#l2").top-6, rect("#m1").top-6, rect("#li").top-4];   // logo, estrella, saludo, mensaje, botones
+  guides.forEach((y,i) => {
+    const at = 1.35+i*.34, line = el("line",{x1:x0, y1:y, x2:x0, y2:y, class:"h"});
+    move("Ale",at-.12,.12,() => [x0, y]);
+    job(at,.22,k => { line.setAttribute("x2",x0+width*k); place("Ale",x0+width*k,y); });
+  });
+  /* márgenes */
+  for (const x of [x0, x0+width]) { const m = el("line",{x1:x, y1:0, x2:x, y2:0}); job(.2,1,k => m.setAttribute("y2",H*k)); }
+}
+
+function finish() {
+  $("#grid")?.remove(); delay = 0; clearFlying();
+  jobs = []; TEXTS.forEach(complete);
+  document.querySelectorAll(".link").forEach(l => { l.classList.add("on"); l.style.transform = l.style.opacity = ""; });
+  $("#brand").style.opacity = 1; $("#brand").style.transform = $("#l2").style.transform = "";
+  $("#l2").style.filter = $("#comet").style.filter = "";
+  document.querySelectorAll(".try").forEach(l => l.classList.remove("try"));
+  if ($("#edit")) setCopy(OLD_COPY);
+  $("#cursors").style.visibility = "hidden";
+  COMET.entrance.animate = false;   // si la estrella se vuelve a montar, no repite la entrada
+}
+
+let skipBuild = false;
+function build() {
+  if (skipBuild) return;
+  const narrow = W < 640, off = narrow ? -40 : -130;
+  $("#cursors").style.visibility = "";
+  place("Ale",-40,H*.2); place("Juan",W+30,H*.45); place("Julio",-40,H*.62); place("Sam",W+30,H*.9);
+place("Julio",-240,H*.62); place("Juan",W+60,H*.45);   // fuera de pantalla hasta que les toque
+  planGrid();
+  delay = 3.3;   // los demás entran cuando la retícula está lista
+  $("#l2").style.transform = `translateX(${off}px)`;
+
+  /* Ale: diagramación. Coloca el logo, centra el título y ajusta el mensaje */
+  does("Ale",0,"diagrama");
+  $("#brand").style.transform = `translate(${-W*.3}px,60px)`;
+  job(.5,.01,() => $("#brand").style.opacity = 1);
+  drag("Ale","#brand",.5,1.1, -W*.3,60);
+  move("Ale",1.7,1.2,() => { const r=rect("#l2"); return [r.left-10, r.bottom]; });
+  drag("Ale","#l2",3.7,.9, off,0);
+  does("Ale",3.3,"centra");
+  move("Ale",4.8,1.3,() => { const r=rect("#m1"); return [r.left-24, r.top]; });
+  move("Ale",6.2,1.6,() => { const r=rect("#m3"); return [r.left-24, r.bottom]; });
+  does("Ale",4.8,"ajusta márgenes");
+  move("Ale",8.0,1.4,() => [W*.16,H*.3]);
+
+  /* Juan: elementos. Enciende la estrella y dibuja su estela */
+  does("Juan",0,"elementos");
+  move("Juan",.2,1.3,starAt);
+  does("Juan",1.5,"enciende la estrella");
+  move("Juan",2.0,.6,() => onScreen(560,625));
+  does("Juan",2.6,"traza la estela");
+  const along = (at,dur,x,y) => move("Juan",at,dur,() => { const [a,b]=onScreen(x,y); return [Math.min(a,W-150), b]; }, null, k => k);
+  along(2.6,.7,690,662); along(3.3,.7,850,668); along(4.0,.8,1060,688); along(4.8,.9,1240,575);
+  move("Juan",6.0,1.2,() => { const [x,y]=starAt(); return [x+70,y+30]; });
+  does("Juan",6.0,"revisa el brillo");
+  move("Juan",7.6,1.4,() => onScreen(780,640));
+  move("Juan",9.1,1.1,() => { const [x,y]=starAt(); return [x-80,y+10]; });
+
+  /* Julio: escribe todo el mensaje */
+  does("Julio",0,"escribe");
+  write("#l2",.9,1.2);
+  write("#m1",2.4,2.2); write("#m2",5.0,2.8); write("#m3",8.2,2.2);
+
+  /* Sam: trae los botones y programa las interacciones */
+  does("Sam",0,"botones");
+  move("Sam",.3,1.6,() => [W*.78,H*.82]);
+  for (const [sel,at,dx] of [["#li",2.6,-W*.28],["#co",4.4,W*.25]]) {
+    const dy = narrow ? -60 : -110;
+    job(at,.01,() => { const l=$(sel); l.style.transform=`translate(${dx}px,${dy}px)`; l.style.opacity=1; l.classList.add("on"); });
+    drag("Sam",sel,at,1.3,dx,dy);
+    job(at+1.4,.01,() => $(sel).style.opacity = "");
+  }
+  does("Sam",6.2,"programa el brillo");
+  move("Sam",6.3,1,() => { const r=rect("#l2"); return [r.left+10, r.top+r.height/2]; });
+  move("Sam",7.4,1.8,() => { const r=rect("#l2"); return [r.right-10, r.top+r.height/2]; }, k => {
+    const t = $("#l2"); t.style.filter = "drop-shadow(0 0 10px rgba(148,204,244,.75))"; t.style.opacity = 1;
+  });
+  job(9.3,.01,() => $("#l2").style.filter = "");
+  does("Sam",9.3,"prueba enlaces");
+  move("Sam",9.3,.7,mid("#co"));
+
+  /* salen de la pantalla */
+  const out = k => k*k*k;
+  ["Ale","Juan","Julio","Sam"].forEach((n,i) => does(n,10.6+i*.12,"listo"));
+  move("Ale",11.1,.8,() => [-220,H*.25],null,out);
+  move("Juan",11.25,.8,() => [W+80,H*.12],null,out);
+  move("Julio",11.4,.8,() => [-220,H*.9],null,out);
+  move("Sam",11.55,.8,() => [W+80,H+80],null,out);
+  job(10.4,.01,() => $("#grid").style.opacity = 0);   // retira la retícula
+  job(12.5,.01,() => { finish(); later(); });
+  delay = 0;
+}
+
+/* ───────── al rato vuelven: aviso de Juan y ajustes posteriores ───────── */
+const OLD_COPY = "wtf es un MCP", NEW_COPY = "cómo funciona un MCP";
+function markCopy() {
+  const [before, after] = $("#m2").textContent.split(OLD_COPY);
+  if (after === undefined) return;
+  const span = document.createElement("span"); span.id = "edit"; span.textContent = OLD_COPY;
+  $("#m2").replaceChildren(before, span, after);
+}
+function setCopy(text) { const e = $("#edit"); e.textContent = text; e.className = ""; }
+const editEnd = () => { const r = $("#edit").getClientRects(), l = r[r.length-1] || $("#edit").getBoundingClientRect(); return [l.right, l.top+l.height*.6]; };
+const leave = (n,at,x,y) => move(n,at,.8,() => [x(),y()],null,k => k*k*k);
+
+function later() {
+  $("#cursors").style.visibility = "";
+  for (const n in AGENTS) AGENTS[n].el.querySelector("b").textContent = n;
+  place("Ale",-240,H*.5); place("Juan",W+40,H*.7); place("Julio",-240,H*.75); place("Sam",W+40,H*.9);
+
+  /* enseguida: Juan avisa */
+  does("Juan",.3,"Lista la página del nuevo servicio");
+  move("Juan",.3,1,() => { const r=rect("#co"); return [Math.max(12, Math.min(r.left+r.width*.55, W-290)), r.top-34]; });
+  job(1.3,.01,() => $("#co").classList.add("new"));
+  leave("Juan",4, () => W+60, () => H*.6);
+
+  /* ajustes: Julio propone otro copy */
+  does("Julio",3.6,"ajusta el copy");
+  job(3.6,.01,markCopy);
+  move("Julio",3.7,1,() => $("#edit") ? editEnd() : [W*.5,H*.6]);
+  retype("Julio",4.8,OLD_COPY,NEW_COPY);
+  move("Julio",8,.8,() => { const [x,y]=editEnd(); return [Math.min(x+90,W-150), y+60]; });
+
+  does("Ale",4.2,"afina el espaciado");
+  move("Ale",4.2,1,() => { const r=rect("#l2"); return [r.left-26, r.top]; });
+  job(5.3,1,k => $("#l2").style.letterSpacing = (.04+.04*k)+"em");
+
+  does("Sam",5.4,"prueba el enlace");
+  move("Sam",5.4,1,mid("#li"));
+  job(6.4,.01,() => $("#li").classList.add("try"));
+  job(7.8,.01,() => $("#li").classList.remove("try"));
+
+  /* y Juan devuelve el wtf */
+  does("Juan",7.8,"vuelve el wtf");
+  move("Juan",7.8,1,() => editEnd());
+  retype("Juan",8.9,NEW_COPY,OLD_COPY);
+
+  does("Juan",11.8,"sube el brillo");
+  move("Juan",11.8,1,() => { const [x,y]=starAt(); return [x+46,y+34]; });
+  job(12.8,.01,() => $("#comet").style.filter = "brightness(1.35)");
+  job(14.6,.01,() => $("#comet").style.filter = "");
+
+  ["Ale","Juan","Julio","Sam"].forEach((n,i) => does(n,14.2+i*.12,"listo"));
+  leave("Ale",14.8, () => -260, () => H*.3);
+  leave("Juan",14.95, () => W+80, () => H*.12);
+  leave("Julio",15.1, () => -260, () => H*.9);
+  leave("Sam",15.25, () => W+80, () => H+80);
+  job(16.2,.01,() => { $("#cursors").style.visibility = "hidden"; scheduleVisit(2.5); });
+}
+
+/* seleccionar, borrar y escribir de nuevo */
+function retype(n,at,from,to) {
+  job(at,.01,() => $("#edit")?.classList.add("sel"));
+  job(at+.7,.7,k => { const e=$("#edit"); if (!e) return; e.textContent = from.slice(0, Math.round(from.length*(1-k))); place(n,...editEnd()); });
+  job(at+1.5,1.3,k => { const e=$("#edit"); if (!e) return; e.textContent = to.slice(0, Math.max(1,Math.round(to.length*k))); place(n,...editEnd()); },
+    () => $("#edit") && setCopy(to));
+}
+
+/* ───────── visitas ocasionales en la principal (solo 4) ───────── */
+const VISITS = [["Sam","IA Maturity Assessment"],["Juan","Product discovery"],["Julio","Prototipado"],["Ale","Diseño estratégico",true]];   // true: recorrido invertido
+let visits = 0;
+const scheduleVisit = wait => { if (!reduced && visits < VISITS.length) job(wait,.01,visit); };
+const clearFlying = () => document.querySelectorAll(".fly").forEach(e => e.remove());
+function fly(kind,html) {
+  const e = document.createElement("div"); e.className = "fly " + kind; e.innerHTML = html;
+  e.style.transform = "translate(-999px,-999px)";
+  $("#cursors").prepend(e); return e;
+}
+/* mueve un agente con su carga colgando debajo del cursor */
+function carry(n,el,at,dur,to,curve) {
+  move(n,at,dur,to,() => { const a = AGENTS[n]; el.style.transform = `translate(${a.x - el.offsetWidth/2}px,${a.y + 36}px)`; },curve);
+}
+function visit() {
+  const [n, label, reverse] = VISITS[visits++];
+  const chip = fly("chip",""); chip.textContent = label;
+  $("#cursors").style.visibility = "";
+  AGENTS[n].el.querySelector("b").textContent = n;
+
+  /* la coreografía frena al final de cada tramo; esto lo deshace para ir a velocidad constante */
+  const steady = e => 1 - Math.cbrt(1 - e);
+  const chipY = () => rect("#co").top - 62;
+  place(n, reverse ? W+200 : -200, chipY());
+
+  /* un agente cruza despacio con un chip hasta el botón de consultoría */
+  does(n,0,"a consultoría");
+  carry(n,chip,0,4,() => { const r = rect("#co"); return [r.left+r.width/2, chipY()]; },steady);
+  job(4,.01,() => { chip.style.opacity = 0; chip.style.scale = .6; $("#co").classList.add("try"); });
+  job(5.3,.01,() => { chip.remove(); $("#co").classList.remove("try"); });
+  move(n,4,1.9,() => [reverse ? -220 : W+160, chipY()],null,steady);
+
+  job(6.2,.01,() => { $("#cursors").style.visibility = "hidden"; scheduleVisit(3); });
+}
+
+/* ───────── página del servicio: los agentes colocan los chips ───────── */
+const chips = [...document.querySelectorAll(".chips li")];
+let served = false;
+const logo2 = $("#brand2");
+/* órbita: en pantallas anchas las pills giran alrededor de «Consultoría»; en móvil flotan en su sitio */
+let orbit = null;
+const startOrbit = () => { if (!reduced) orbit = {t:0, last:performance.now(), phase:null, off:chips.map(() => [0,0])}; };
+function stepOrbit() {
+  if (!orbit || $("#consultoria").hidden) return;
+  const now = performance.now(), dt = Math.min(.1,(now-orbit.last)/1000); orbit.last = now;
+  if (!document.querySelector(".chips li:hover")) orbit.t += dt;   // se detiene al pasar el ratón
+  const wide = W >= 900 && H >= 560, k = ease(Math.min(1, orbit.t/2.5));
+  const a = $(".svc").getBoundingClientRect(), b = $(".lead").getBoundingClientRect();
+  const cx = W/2, cy = (a.top+b.bottom)/2, rx = W*.4, ry = Math.min(H*.39, cy-70, H-cy-50);
+  const base = chips.map((c,i) => { const r = c.getBoundingClientRect(), o = orbit.off[i]; return [r.left+r.width/2-o[0], r.top+r.height/2-o[1]]; });
+  if (!orbit.phase) {   // ángulos repartidos por igual, respetando el orden en que están para que no se crucen
+    const ang = base.map(([x,y],i) => [Math.atan2((y-cy)/ry,(x-cx)/rx), i]).sort((p,q) => p[0]-q[0]);
+    orbit.phase = []; ang.forEach(([,i],n) => orbit.phase[i] = ang[0][0] + n*2*Math.PI/chips.length);
+  }
+  chips.forEach((c,i) => {
+    const [x,y] = base[i], th = orbit.phase[i] + orbit.t*2*Math.PI/70;   // una vuelta cada 70 s
+    const o = wide ? [(cx+rx*Math.cos(th)-x)*k, (cy+ry*Math.sin(th)-y)*k] : [Math.sin(orbit.t*.6+i*1.7)*6*k, Math.cos(orbit.t*.5+i*2.3)*5*k];
+    orbit.off[i] = o; c.style.transform = `translate(${o[0]}px,${o[1]}px)`;
+  });
+}
+function chipsDone() {
+  served = true;
+  chips.forEach(c => { c.classList.add("on"); c.style.transform = ""; });
+  logo2.classList.add("on"); logo2.style.transform = "";
+  startOrbit();
+}
+function hideAgents() { clearFlying(); $("#co").classList.remove("try"); jobs = []; $("#cursors").style.visibility = "hidden"; }
+function buildService() {
+  if (served || reduced) return chipsDone();
+  $("#cursors").style.visibility = "";
+  orbit = null;
+  chips.forEach(c => { c.classList.remove("on"); c.style.transform = ""; });
+  logo2.classList.remove("on"); logo2.style.transform = "";
+  for (const n in AGENTS) AGENTS[n].el.querySelector("b").textContent = n;
+  place("Ale",-240,H*.25); place("Juan",W+40,H*.3); place("Julio",-240,H*.75); place("Sam",W+40,H*.85);
+  const center = el => () => { const r = el.getBoundingClientRect(); return [r.left+r.width/2, r.top+r.height/2]; };
+
+  /* Ale pregunta por el logo y Juan lo trae */
+  does("Ale",.3,"¿Ponemos el logo?");
+  move("Ale",.3,.9,() => [Math.max(10, W/2-190), 56]);
+  let lift;   // desde dónde llega el logo: fuera de la pantalla, por la derecha
+  const fromOutside = () => { if (lift === undefined) { const r = logo2.getBoundingClientRect(); lift = W - r.left + 40; logo2.style.transform = `translateX(${lift}px)`; } };
+  job(1.2,.01,() => { fromOutside(); AGENTS.Juan.el.querySelector("b").textContent = "Juan · ¡Voy!"; });
+  move("Juan",1.2,.5,center(logo2));
+  job(1.8,1.4,k => { fromOutside(); logo2.classList.add("on"); logo2.style.transform = `translateX(${lift*(1-ease(k))}px)`; place("Juan",...center(logo2)()); }, () => logo2.style.transform = "");
+  does("Ale",3.3,"¡Perfecto!");
+
+  /* entre todos colocan los chips */
+  delay = 2.8;
+  const order = ["Julio","Ale","Juan","Sam"];
+  chips.forEach((chip,i) => {
+    const n = order[i%4], at = 1.6 + i*.75;
+    let off;   // desplazamiento hasta fuera de la pantalla, por el lado más cercano
+    const outside = () => { if (off === undefined) { const r = chip.getBoundingClientRect(); off = r.left+r.width/2 < W/2 ? -(r.right+30) : W-r.left+30; chip.style.transform = `translateX(${off}px)`; } };
+    job(at-.8,.01,() => { outside(); AGENTS[n].el.querySelector("b").textContent = `${n} · pone un chip`; });
+    move(n,at-.8,.75,center(chip));
+    job(at,1.1,k => { outside(); chip.classList.add("on"); chip.style.transform = `translateX(${off*(1-ease(k))}px)`; place(n,...center(chip)()); }, () => chip.style.transform = "");
+  });
+  delay = 0;
+
+  ["Ale","Julio","Sam"].forEach((n,i) => does(n,10.5+i*.12,"listo"));
+  leave("Ale",11.2, () => -260, () => H*.3);
+  leave("Julio",11.35, () => -260, () => H*.9);
+  leave("Sam",11.5, () => W+80, () => H+80);
+
+  /* un segundo después de la última pill, Juan las pone a girar */
+  does("Juan",10.1,"a orbitar");
+  move("Juan",10.1,.85,center(chips[0]));
+  job(11,.01,startOrbit);
+  job(11,2.8,() => place("Juan",...center(chips[0])()));
+  does("Juan",13.8,"listo");
+  leave("Juan",14.2, () => W+80, () => H*.12);
+  job(15.2,.01,() => { served = true; $("#cursors").style.visibility = "hidden"; });
+}
+
+/* ───────── interacciones ───────── */
+addEventListener("pointermove", e => {
+  spark(e.clientX, e.clientY);
+  const m = e.target.closest && e.target.closest(".metal");
+  if (m) { const r=m.getBoundingClientRect(); m.style.setProperty("--mx",(e.clientX-r.left)/r.width*100+"%"); }
+});
+
+const li = $("#li");
+if (LINKEDIN_URL) li.href = LINKEDIN_URL;
+else li.addEventListener("click", e => { e.preventDefault(); $("#note").textContent = "Enlace de LinkedIn pendiente."; });
+
+function route() {
+  const c = location.hash === "#consultoria";
+  const wasService = !$("#consultoria").hidden;
+  if (c) { skipBuild = true; finish(); }
+  else if (wasService) { hideAgents(); scheduleVisit(2.5); }
+  $("#inicio").hidden = c; $("#consultoria").hidden = !c;
+  sparks = []; lastSpark = null;
+  $("#comet").hidden = c;
+  scrollTo(0,0);
+  if (c) buildService();
+  else if (innerWidth !== mounted[0] || Math.abs(innerHeight - mounted[1]) >= mounted[1]*.15) { mounted = [innerWidth, innerHeight]; mountComet(); }
+}
+addEventListener("hashchange", route);
+let remount;
+// las barras del navegador y el visor cambian el alto al cargar: no se interrumpe a los agentes,
+// y la estrella solo se vuelve a montar si el tamaño cambia de verdad
+let mounted = [innerWidth, innerHeight];
+addEventListener("resize", () => {
+  resize(); clearTimeout(remount);
+  remount = setTimeout(() => {
+    if (innerWidth === mounted[0] && Math.abs(innerHeight - mounted[1]) < mounted[1]*.15) return;
+    if ($("#comet").hidden) return;   // se vuelve a montar al regresar
+    mounted = [innerWidth, innerHeight]; mountComet();
+  }, 250);
+});
+
+resize();
+mountComet();
+TEXTS.forEach(prep);
+requestAnimationFrame(draw);
+Promise.race([document.fonts.ready, new Promise(r=>setTimeout(r,900))]).then(() => {
+  route();
+  if (location.hash === "#consultoria") return;
+  if (reduced) { finish(); if (reduced) { $("#co").classList.add("new"); } } else requestAnimationFrame(() => requestAnimationFrame(build));
+});
+</script>
+</body>
+</html>

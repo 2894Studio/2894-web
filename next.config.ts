@@ -8,6 +8,10 @@ const nextConfig: NextConfig = {
   ...(staticExport
     ? { output: "export", trailingSlash: true, images: { unoptimized: true }, ...(process.env.REL_ASSETS === "1" ? { assetPrefix: "." } : {}) }
     : {
+        // Felicitación de Navidad: página estática en public/navidad, servida en /navidad.
+        async rewrites() {
+          return [{ source: "/navidad", destination: "/navidad/index.html" }];
+        },
         cacheComponents: true,
         partialPrefetching: true,
         // Las fotos de Drive se piden ya redimensionadas (ver src/lib/image-loader.ts).
