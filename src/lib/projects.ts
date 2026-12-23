@@ -48,7 +48,7 @@ const sample = (slug: string, title: string, category: string, i: number, client
 };
 const LOCAL: ProjectEntry[] = [
   sample("dproma", "Dproma", "Research", 0, "DPROMA"),
-  sample("scamper", "Scamper", "Herramienta", 1),
+  sample("campers", "CAMPERS", "Herramienta", 1),
   sample("pills", "Pills", "Formación", 2),
   sample("site-microinteracciones", "Site de Microinteracciones", "Web", 3),
   sample("storyboard-zara-home", "Storyboard en vídeo para Zara Home", "Vídeo", 4, "Zara Home"),
