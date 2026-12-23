@@ -11,7 +11,7 @@ import { ServiceWriters } from "@/components/ServiceWriters";
 import { services } from "@/content/site";
 
 const LAST = services.length - 1;
-// Fondo de cada palabra: Consultoría = escáner sobre claro; Contenido = cielo claro con fotos; Formación = cielo azul con nubes.
+// Fondo de cada palabra: Consultoría = escáner sobre claro; Producción = cielo claro con fotos; Formación = cielo azul con nubes.
 const BG = [
   [247, 248, 250],
   [219, 232, 251],
@@ -19,7 +19,7 @@ const BG = [
 ];
 const DARK = [false, false, true];
 
-// Posición de las imágenes alrededor de "Contenido" (en % del panel) y su parallax propio. Ordenadas para que,
+// Posición de las imágenes alrededor de "Producción" (en % del panel) y su parallax propio. Ordenadas para que,
 // con pocos proyectos, las primeras queden repartidas (esquinas opuestas primero).
 const SLOTS = [
   { l: "6%", t: "12%", w: "clamp(7rem,15vw,15rem)", d: 1.4 },
@@ -44,7 +44,7 @@ const SKIES = [
   { key: "noche", label: "Noche", css: "linear-gradient(180deg,#05081a 0%,#101d4a 60%,#1f3270 100%)" },
 ];
 
-// Consultoría. Contenido. Formación. como recorrido horizontal: el scroll vertical pasa de una palabra a otra y cambia el mundo de fondo.
+// Consultoría. Producción. Formación. como recorrido horizontal: el scroll vertical pasa de una palabra a otra y cambia el mundo de fondo.
 export function Services({ images }: { images: ApplyImage[] }) {
   const applyImages = images.slice(0, SLOTS.length); // una foto de cada proyecto real (portada)
   const reduced = useReducedMotion();
@@ -108,7 +108,7 @@ export function Services({ images }: { images: ApplyImage[] }) {
       if (skyLayer.current) skyLayer.current.style.opacity = skyOn;
       if (cloudLayer.current) cloudLayer.current.style.opacity = skyOn;
       setSky(x > 1.2);
-      // Contenido: cada imagen entra creciendo desde su centro (con un leve rebote) y sale encogiéndose al pasar a Formación.
+      // Producción: cada imagen entra creciendo desde su centro (con un leve rebote) y sale encogiéndose al pasar a Formación.
       shots.current.forEach((el, k) => {
         if (!el) return;
         const t = smooth(0.45 + k * 0.08, 0.7 + k * 0.08, x) * (1 - smooth(1.3, 1.55, x));
@@ -157,7 +157,7 @@ export function Services({ images }: { images: ApplyImage[] }) {
   return (
     <section ref={section} id="servicios" aria-labelledby="servicios-h" className="relative overflow-hidden">
       <h2 id="servicios-h" className="sr-only">
-        Consultoría. Contenido. Formación.
+        Consultoría. Producción. Formación.
       </h2>
 
       {!reduced && (
@@ -173,7 +173,7 @@ export function Services({ images }: { images: ApplyImage[] }) {
       )}
 
       {!reduced && (
-        <nav ref={ruler} aria-label="Consultoría, Contenido, Formación" className={`absolute inset-x-[var(--gutter)] top-8 z-30 transition-[color,opacity] duration-700 ${dark ? "text-cloud" : "text-ink"}`} style={{ opacity: 0, pointerEvents: "none" }}>
+        <nav ref={ruler} aria-label="Consultoría, Producción, Formación" className={`absolute inset-x-[var(--gutter)] top-8 z-30 transition-[color,opacity] duration-700 ${dark ? "text-cloud" : "text-ink"}`} style={{ opacity: 0, pointerEvents: "none" }}>
           <div className={`relative h-0.5 ${dark ? "bg-cloud/25" : "bg-ink/20"}`}>
             <div ref={fill} style={{ transform: "scaleX(0)" }} className={`absolute inset-0 origin-left ${brand ? "bg-cloud" : dark ? "bg-sky" : "bg-cobalt"}`} />
           </div>
@@ -273,7 +273,7 @@ export function Services({ images }: { images: ApplyImage[] }) {
                     <Image src={img.src} alt="" fill sizes="15vw" className="object-cover" />
                   </div>
                 ))}
-              {/* El tamaño se ajusta a la longitud de la palabra para que quepa siempre en el ancho (Consultoría es más larga que Contenido o Formación). */}
+              {/* El tamaño se ajusta a la longitud de la palabra para que quepa siempre en el ancho (Consultoría es más larga que Producción o Formación). */}
               {/* Margen interno en la máscara para que ninguna letra quede cortada (p. ej. las tildes de Í y Ó, que sobresalen por arriba). */}
               <h3 aria-label={s.key} style={{ fontSize: `clamp(2.6rem, ${Math.min(18, 84 / (s.key.length * 0.6)).toFixed(2)}vw, 20rem)` }} className={`relative flex overflow-hidden ${blend} px-[0.04em] pb-[0.14em] pt-[0.08em] font-light uppercase leading-none tracking-[-0.05em]`}>
                 {s.key.split("").map((ch, j) => (

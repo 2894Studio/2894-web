@@ -43,7 +43,7 @@ export const nav = [
 ];
 
 // Áreas de servicio (borrador de textos pendiente de validar con el estudio). Cada una tiene su pantalla en el recorrido:
-// Consultoría = entender, conceptualizar y decidir qué construir (escáner) · Contenido = construir con IA (fotos de proyectos) · Formación = que el equipo lo sostenga (cielo con nubes).
+// Consultoría = entender, conceptualizar y decidir qué construir (escáner) · Producción = producir con IA campañas, vídeo, imagen y 3D (fotos de proyectos) · Formación = que el equipo lo sostenga (cielo con nubes).
 export const services = [
   {
     key: "Consultoría",
@@ -51,9 +51,9 @@ export const services = [
     items: ["IA Maturity Assessment", "Trend analysis", "Diseño estratégico", "Conceptualización", "Product discovery", "Prototipado", "Estrategia de producto digital"],
   },
   {
-    key: "Contenido",
-    text: "Diseño y contenido con IA: de la idea a prototipos, imágenes o vídeo, en un entorno en el que tu equipo puede probar y desplegar más rápido.",
-    items: ["Diseño con IA", "Rapid prototyping", "Design System con IA", "IA Content", "Vídeo con IA"],
+    key: "Producción",
+    text: "Campañas, vídeo, imagen y 3D con IA que suenan a tu marca: conceptualizamos y producimos las piezas, y dejamos a tu equipo las reglas para seguir creando con coherencia.",
+    items: ["Campañas con IA", "Comunicación en vídeo con IA", "Vídeo de marca", "Imágenes y vídeo de producto", "Creatividades para redes y anuncios", "3D y arte digital", "Guías de marca para IA"],
   },
   {
     key: "Formación",

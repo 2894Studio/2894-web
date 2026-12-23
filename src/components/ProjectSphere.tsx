@@ -19,7 +19,7 @@ const pointsFor = (n: number) =>
 // Texto por defecto de la sección Proyectos mientras no se señala ningún proyecto.
 // El título "2894_" es el logo (con el guion parpadeando, igual que en la barra de navegación).
 const INTRO = {
-  text: "Estudio creativo multidisciplinar.\nAyudamos a empresas y equipos de diseño a descubrir, construir y crecer con IA mediante research, prototipado, formación, consultoría y creación de contenido.",
+  text: "Estudio creativo multidisciplinar.\nAyudamos a empresas y equipos de diseño a descubrir, construir y crecer con IA mediante research, prototipado, formación, consultoría y producción creativa.",
 };
 const BASE_SPEED = 0.0024; // rad por frame
 const HOVER_ZOOM = 0.6; // la tarjeta bajo el cursor crece un 60 %

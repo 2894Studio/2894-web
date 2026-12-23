@@ -12,9 +12,9 @@ export const TOPICS: Record<Topic, { label: string; next: string; draft: string 
     draft: "Gracias por escribirnos. Para entender bien el reto, ¿me cuentas qué quieres resolver, qué equipos intervienen y qué habéis probado hasta ahora? Si prefieres, lo vemos en una llamada de 20 minutos.",
   },
   contenido: {
-    label: "Contenido",
-    next: "Para valorarlo nos ayuda saber: qué quieres crear (diseño, prototipo, imágenes o vídeo), para qué uso y en qué plazo, y si ya tienes referencias o materiales. Si ya lo tienes a mano, respóndenos a este correo.",
-    draft: "Gracias por contarnos lo que quieres crear. Para valorarlo, ¿me indicas qué tipo de contenido necesitas (diseño, prototipo, imágenes o vídeo), el uso que tendrá y el plazo? Si tienes referencias o materiales, mejor. Si prefieres, lo vemos en una llamada de 20 minutos.",
+    label: "Producción",
+    next: "Para valorarlo nos ayuda saber: qué quieres producir (campaña, vídeo, imágenes, 3D…), para qué uso y en qué plazo, y si ya tienes referencias o materiales. Si ya lo tienes a mano, respóndenos a este correo.",
+    draft: "Gracias por contarnos lo que quieres producir. Para valorarlo, ¿me indicas qué necesitas (campaña, vídeo, imágenes, 3D…), el uso que tendrá y el plazo? Si tienes referencias o materiales, mejor. Si prefieres, lo vemos en una llamada de 20 minutos.",
   },
   formacion: {
     label: "Formación",
