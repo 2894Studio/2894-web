@@ -11,7 +11,7 @@ La web lee los proyectos de una carpeta de Google Drive. Para añadir o cambiar 
     portada.jpg  (o portada.mp4)    ← la portada que eliges (imagen o vídeo)
     02.jpg, 03.jpg, video.mp4 …     ← resto de fotos y vídeos (se ordenan por nombre)
     Carrusel/                       ← opcional: sus fotos forman el carrusel bajo el texto
-  02 Campers/
+  02 Camper/
   _Borrador nuevo/                  ← lo que empieza por "_" no se publica
 ```
 
