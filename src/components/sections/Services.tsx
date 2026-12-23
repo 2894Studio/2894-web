@@ -8,7 +8,8 @@ import GridScan from "@/components/GridScan";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 import { ServiceWriters } from "@/components/ServiceWriters";
-import { services } from "@/content/site";
+import { Lamp3D } from "@/components/Lamp3D";
+import { lamp3d, services } from "@/content/site";
 
 const LAST = services.length - 1;
 // Fondo de cada palabra: Consultoría = escáner sobre claro; Producción = cielo claro con fotos; Formación = cielo azul con nubes.
@@ -266,16 +267,16 @@ export function Services({ images }: { images: ApplyImage[] }) {
                     ref={(el) => {
                       shots.current[k] = el;
                     }}
-                    aria-hidden
-                    className="absolute aspect-[4/5] overflow-hidden will-change-transform"
+                    aria-hidden={img.src === lamp3d.poster ? undefined : true}
+                    className={`absolute aspect-[4/5] overflow-hidden will-change-transform ${img.src === lamp3d.poster ? "z-10" : ""}`}
                     style={{ left: SLOTS[k].l, top: SLOTS[k].t, width: SLOTS[k].w, transform: "scale(0)", visibility: "hidden" }}
                   >
-                    <Image src={img.src} alt="" fill sizes="15vw" className="object-cover" />
+                    {img.src === lamp3d.poster ? <Lamp3D sizes="15vw" /> : <Image src={img.src} alt="" fill sizes="15vw" className="object-cover" />}
                   </div>
                 ))}
               {/* El tamaño se ajusta a la longitud de la palabra para que quepa siempre en el ancho (Consultoría es más larga que Producción o Formación). */}
               {/* Margen interno en la máscara para que ninguna letra quede cortada (p. ej. las tildes de Í y Ó, que sobresalen por arriba). */}
-              <h3 aria-label={s.key} style={{ fontSize: `clamp(2.6rem, ${Math.min(18, 84 / (s.key.length * 0.6)).toFixed(2)}vw, 20rem)` }} className={`relative flex overflow-hidden ${blend} px-[0.04em] pb-[0.14em] pt-[0.08em] font-light uppercase leading-none tracking-[-0.05em]`}>
+              <h3 aria-label={s.key} style={{ fontSize: `clamp(2.6rem, ${Math.min(18, 84 / (s.key.length * 0.6)).toFixed(2)}vw, 20rem)` }} className={`pointer-events-none relative flex overflow-hidden ${blend} px-[0.04em] pb-[0.14em] pt-[0.08em] font-light uppercase leading-none tracking-[-0.05em]`}>
                 {s.key.split("").map((ch, j) => (
                   <span
                     key={j}

@@ -81,8 +81,16 @@ export const reel = {
 };
 
 
-// Contenido: foto de cada proyecto en la sección "Contenido" cuando se quiere una distinta a la portada de Drive.
+// Producción: foto de cada proyecto en la sección "Producción" cuando se quiere una distinta a la portada de Drive.
 // Clave = nombre del proyecto en minúsculas o su slug. No afecta a la esfera ni al resto de usos.
 export const contentImageOverrides: Record<string, string> = {
   dproma: "/contenido/lampara.jpg",
+};
+
+// La foto de la lámpara de DPROMA en Producción se sustituye por el modelo 3D (la foto queda de póster y de respaldo).
+export const lamp3d = {
+  poster: contentImageOverrides.dproma,
+  model: "/contenido/lampara.glb",
+  env: "/contenido/lampara-env.jpg",
+  viewer: "/contenido/model-viewer.min.js",
 };
