@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { CloudSky } from "@/components/CloudSky";
 import { ProjectBrowser } from "@/components/ProjectBrowser";
 import { Hero } from "@/components/sections/Hero";
@@ -15,6 +15,8 @@ import { studio } from "@/content/site";
 // sitio en la esfera; el cielo pasa a blanco y aparecen las demás fichas.
 const TRACK_SVH = 320;
 const PROJECTS_AT = 0.62; // la esfera ya está formada (destino del ancla #proyectos)
+// Opacidad final del cielo detrás de Proyectos (~72 %: azul suave con nubes, como el mock aprobado).
+const SKY_END = 0.72;
 const SKY = "linear-gradient(180deg,#0a62ae 0%,#0b84ca 58%,#4ea6d8 100%)";
 
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
@@ -43,7 +45,6 @@ function ScrollOpening({ items }: { items: SphereItem[] }) {
   const title = useRef<HTMLHeadingElement>(null);
   const intro = useRef<HTMLDivElement>(null);
   const cards = useRef<(HTMLDivElement | null)[]>([]);
-  const [skyOn, setSkyOn] = useState(true);
 
   useEffect(() => {
     const st = stage.current, tr = track.current;
@@ -117,13 +118,9 @@ function ScrollOpening({ items }: { items: SphereItem[] }) {
         });
       }
 
-      // 3 · El cielo se desvanece a blanco.
+      // 3 · El cielo se aclara hasta SKY_END (queda de fondo de Proyectos; con el texto oscuro se lee bien).
       if (sky.current) {
-        const s = sky.current.style;
-        const out = smooth(seg(p, 0.36, 0.56));
-        s.opacity = String(1 - out);
-        const visible = Number(s.opacity) > 0.001;
-        setSkyOn((v) => (v === visible ? v : visible));
+        sky.current.style.opacity = String(1 - (1 - SKY_END) * smooth(seg(p, 0.36, 0.56)));
       }
 
       // 4 · Proyectos: las fichas aparecen alrededor del vídeo.
@@ -154,7 +151,7 @@ function ScrollOpening({ items }: { items: SphereItem[] }) {
       <div ref={stage} data-reel-stage className="sticky top-0 h-svh overflow-hidden bg-cloud">
         {/* Cielo con nubes por debajo del vídeo */}
         <div ref={sky} aria-hidden className="absolute inset-0" style={{ backgroundImage: SKY }}>
-          <CloudSky active={skyOn} lit="#f6f3ea" shade="#a7b7cc" />
+          <CloudSky lit="#f6f3ea" shade="#a7b7cc" />
         </div>
 
         {/* Proyectos (debajo del vídeo mientras vuela) */}
