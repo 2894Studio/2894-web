@@ -30,6 +30,8 @@ const SLOTS = [
   { l: "30%", t: "11%", w: "clamp(5rem,10vw,10rem)", d: 0.8 },
   { l: "52%", t: "74%", w: "clamp(5rem,10vw,10rem)", d: 0.9 },
 ];
+// La lámpara 3D se pinta más grande que las fotos (crece desde su centro).
+const LAMP_SCALE = 1.5;
 export type ApplyImage = { src: string; alt: string };
 
 const mix = (a: number[], b: number[], t: number) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
@@ -269,9 +271,19 @@ export function Services({ images }: { images: ApplyImage[] }) {
                     }}
                     aria-hidden={img.src === lamp3d.poster ? undefined : true}
                     className={`absolute aspect-[4/5] overflow-hidden will-change-transform ${img.src === lamp3d.poster ? "z-10" : ""}`}
-                    style={{ left: SLOTS[k].l, top: SLOTS[k].t, width: SLOTS[k].w, transform: "scale(0)", visibility: "hidden" }}
+                    style={
+                      img.src === lamp3d.poster
+                        ? {
+                            left: `calc(${SLOTS[k].l} - ${(LAMP_SCALE - 1) / 2} * ${SLOTS[k].w})`,
+                            top: `calc(${SLOTS[k].t} - ${((LAMP_SCALE - 1) * 1.25) / 2} * ${SLOTS[k].w})`,
+                            width: `calc(${LAMP_SCALE} * ${SLOTS[k].w})`,
+                            transform: "scale(0)",
+                            visibility: "hidden",
+                          }
+                        : { left: SLOTS[k].l, top: SLOTS[k].t, width: SLOTS[k].w, transform: "scale(0)", visibility: "hidden" }
+                    }
                   >
-                    {img.src === lamp3d.poster ? <Lamp3D sizes="15vw" /> : <Image src={img.src} alt="" fill sizes="15vw" className="object-cover" />}
+                    {img.src === lamp3d.poster ? <Lamp3D sizes="23vw" /> : <Image src={img.src} alt="" fill sizes="15vw" className="object-cover" />}
                   </div>
                 ))}
               {/* El tamaño se ajusta a la longitud de la palabra para que quepa siempre en el ancho (Consultoría es más larga que Producción o Formación). */}
