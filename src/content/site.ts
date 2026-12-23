@@ -62,8 +62,8 @@ export const services = [
   },
 ];
 
-// Clientes: al pasar por encima, pase tipo GIF con las fotos de su carpeta en Drive (_Clientes) o, si no hay,
-// con las del proyecto indicado en `project` (slug de la carpeta del proyecto).
+// Clientes: lista con logo (de la carpeta _Clientes de Drive o el logo oficial) y disciplinas. `image` y `project` se
+// conservan por si se recupera la imagen al pasar el ratón; ahora mismo no se usan.
 export const clients = [
   // Orden pedido por el estudio: Inditex, DPROMA, ING, Nateevo, General Software, MOA.
   { name: "INDITEX", project: "storyboard-en-video-para-zara-home", logo: { src: "/brand/clients/inditex.svg", ratio: 320 / 65 }, disciplines: ["Creative AI Training"], image: stock[13].src, alt: stock[13].title },
